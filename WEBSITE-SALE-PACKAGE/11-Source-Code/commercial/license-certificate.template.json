@@ -1,0 +1,39 @@
+{
+  "templateNotice": "Template — requires owner completion and legal review.",
+  "schemaVersion": "1.0.0",
+  "licenseId": "[LICENSE_ID]",
+  "productId": "maison-valmont-hospitality-saas",
+  "productName": "Maison Valmont — Enterprise Hospitality Platform",
+  "version": "2.0.0",
+  "edition": "Production Edition",
+  "licensor": {
+    "legalName": "[OWNER_LEGAL_NAME]",
+    "contactEmail": "[CONTACT_EMAIL]",
+    "jurisdiction": "[JURISDICTION]"
+  },
+  "licensee": {
+    "legalName": "[LICENSEE_LEGAL_NAME]",
+    "contactEmail": "[LICENSEE_EMAIL]",
+    "organizationDomain": "[LICENSEE_DOMAIN]"
+  },
+  "entitlement": {
+    "tier": "ENT",
+    "maxProductionDeployments": 1,
+    "maxStagingDeployments": 3,
+    "maxProperties": 5,
+    "perpetualForMajorVersion": true,
+    "permissibleUseScope": "lawful_halal_commercial_only",
+    "permissibleUsePolicyFile": "legal/permissible-use.json",
+    "flowDownObligated": true,
+    "revocationStatus": "active",
+    "revokedAtUtc": null,
+    "revocationReason": null,
+    "issuedAtUtc": "[ISSUED_AT_UTC]",
+    "supportExpiresAtUtc": "[SUPPORT_EXPIRES_AT_UTC]"
+  },
+  "releaseReference": {
+    "releaseId": "[RELEASE_ID_FROM_MANIFEST]",
+    "aggregateSha256": "[RELEASE_AGGREGATE_SHA256]"
+  },
+  "signedToken": "[OPTIONAL_MV1_TOKEN_OR_NULL]"
+}

@@ -1,0 +1,1286 @@
+{
+  "templateNotice": "Template — requires owner completion and legal review.",
+  "schemaVersion": "1.0.0",
+  "releaseId": "maison-valmont-v2.0.0-7a7fd917f1f1",
+  "productId": "maison-valmont-hospitality-saas",
+  "productName": "Maison Valmont — Enterprise Hospitality Platform",
+  "version": "2.0.0",
+  "edition": "Production Edition",
+  "permissibleUsePolicy": "legal/permissible-use.json",
+  "permissibleUsePolicySha256": "714dded34d608b311682eb43310bce27e24abfdc0191dbabaf4c23667fa0835f",
+  "owner": "[OWNER_LEGAL_NAME]",
+  "contactEmail": "[CONTACT_EMAIL]",
+  "jurisdiction": "[JURISDICTION]",
+  "scholarlyReference": "[SCHOLARLY_REFERENCE]",
+  "copyrightYear": "[YEAR]",
+  "generatedAtUtc": "2026-12-02T10:12:11.283Z",
+  "gitCommit": "UNVERIFIED_NO_GIT_REPOSITORY",
+  "fileCount": 207,
+  "aggregateSha256": "7a7fd917f1f14a6e869f99635ed82b1ab640918053fd78a5cf1fb6644ed6d5c5",
+  "excludedPaths": [
+    ".git/**",
+    "node_modules/**",
+    ".next/**",
+    ".ip-backup/**",
+    ".env*",
+    "!.env.example",
+    "commercial/records/**",
+    "commercial/certificates/**",
+    "**/*.private.json",
+    "**/*.pem",
+    "**/*.key",
+    "**/*.p12",
+    "*service-account*"
+  ],
+  "signature": {
+    "status": "UNSIGNED_READY",
+    "note": "Sign ip-evidence/release-manifest.json and ip-evidence/SHA256SUMS.txt offline with owner GPG or Sigstore Cosign key before commercial distribution.",
+    "gpgCommand": "gpg --armor --detach-sign ip-evidence/release-manifest.json",
+    "cosignCommand": "cosign sign-blob --output-signature ip-evidence/release-manifest.json.sig ip-evidence/release-manifest.json",
+    "publicKeyFingerprint": "[OWNER_SIGNING_KEY_FINGERPRINT]"
+  },
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 1241,
+      "mtimeUtc": "2026-12-02T09:31:31.593Z",
+      "sha256": "e2b0ce57387a1a14b12e62f7f68b1036e984a990bb2009ca339bb309409dc9e0"
+    },
+    {
+      "path": ".eslintrc.json",
+      "bytes": 24,
+      "mtimeUtc": "2026-12-02T09:10:44.775Z",
+      "sha256": "a66f8ca4ad166f1999822967959ede701f895533cee9bff92b4edc92a47e8a25"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1470,
+      "mtimeUtc": "2026-12-02T10:12:04.314Z",
+      "sha256": "3ed71d17a0dec5b6f2b6ee065f61ee39b6661f67a1ae65f7faeaf459eca5477e"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 314,
+      "mtimeUtc": "2026-12-02T10:04:22.986Z",
+      "sha256": "76c7411b9c1431d661f1c00a8f4d9bdc9c5d11e34e5a0cd845f4f28cb9b35cf5"
+    },
+    {
+      "path": "ABUSE_REPORTING.md",
+      "bytes": 2609,
+      "mtimeUtc": "2026-12-02T10:10:43.878Z",
+      "sha256": "65cc7acf6002b2d5a56257b9116bb2fb49bd2f034724552d36168d3b49fb629d"
+    },
+    {
+      "path": "app/about/page.tsx",
+      "bytes": 588,
+      "mtimeUtc": "2026-12-02T09:36:27.425Z",
+      "sha256": "4117a0465454bc6828fc2596b42ae35664a0e0ae1b2f076012c9b2555f768f12"
+    },
+    {
+      "path": "app/account/page.tsx",
+      "bytes": 570,
+      "mtimeUtc": "2026-12-02T09:36:27.425Z",
+      "sha256": "a24d9531839494d76db57b7d38b0a6c4b153c6e99abf1c6ab76e9119783eeddf"
+    },
+    {
+      "path": "app/admin/page.tsx",
+      "bytes": 578,
+      "mtimeUtc": "2026-12-02T09:36:27.425Z",
+      "sha256": "9056b058f588c7dfae2fc564d5aa49ac99dee01907732ac9fda32455a624f0e7"
+    },
+    {
+      "path": "app/api/admin/bootstrap/route.ts",
+      "bytes": 4807,
+      "mtimeUtc": "2026-12-02T09:36:27.425Z",
+      "sha256": "774e38e42fd5ac46d830695a4ebf50e87dd5f47d5045e72b853a8bfe664b07a3"
+    },
+    {
+      "path": "app/api/auth/verify/route.ts",
+      "bytes": 1031,
+      "mtimeUtc": "2026-12-02T09:36:27.426Z",
+      "sha256": "493dbe98961d404291df05cf62cf4e569602424677a1df7c80c99ca58257a537"
+    },
+    {
+      "path": "app/api/bookings/[id]/route.ts",
+      "bytes": 3410,
+      "mtimeUtc": "2026-12-02T09:36:27.426Z",
+      "sha256": "b5016aa08c12f5f629edf0dde8108ad3855f14ca53d4ad353c544475162e6bbb"
+    },
+    {
+      "path": "app/api/bookings/route.ts",
+      "bytes": 8102,
+      "mtimeUtc": "2026-12-02T09:36:27.426Z",
+      "sha256": "58348a0ab82786b2a9cfe952446c8a858e0751b282827da4096f834cdec46a42"
+    },
+    {
+      "path": "app/api/gdpr/route.ts",
+      "bytes": 3299,
+      "mtimeUtc": "2026-12-02T09:36:27.426Z",
+      "sha256": "29ff1a31a28517a898d475b76556a85efbbc0972bc01782509e87cbdb95c3bef"
+    },
+    {
+      "path": "app/api/health/route.ts",
+      "bytes": 1285,
+      "mtimeUtc": "2026-12-02T09:36:27.427Z",
+      "sha256": "d10b9d459e3d74dcb180310283811bdb071e1e8cbb77a4a3deca153d1bea8d55"
+    },
+    {
+      "path": "app/api/inquiries/route.ts",
+      "bytes": 10487,
+      "mtimeUtc": "2026-12-02T09:36:27.427Z",
+      "sha256": "54a2490ee78a804fdbe974d9fe8f69ff17d2b549a6150c6e709b2df7e4442a3a"
+    },
+    {
+      "path": "app/api/menu/route.ts",
+      "bytes": 2789,
+      "mtimeUtc": "2026-12-02T09:36:27.427Z",
+      "sha256": "a4114cdfbbb0af3da653cc0f65b49168020a2da563a0c06b2e891e4cc8bd62d1"
+    },
+    {
+      "path": "app/api/offers/route.ts",
+      "bytes": 2456,
+      "mtimeUtc": "2026-12-02T09:36:27.428Z",
+      "sha256": "e7a49608d0d11b322e6683292eee1af70705003bc3e2db15865d2bbfe069d940"
+    },
+    {
+      "path": "app/api/orders/[id]/route.ts",
+      "bytes": 2491,
+      "mtimeUtc": "2026-12-02T09:36:27.428Z",
+      "sha256": "558b33c3ce04709a07ac3976cd44657151e308fc830ae8b5aea1aa49f7b813f8"
+    },
+    {
+      "path": "app/api/orders/route.ts",
+      "bytes": 8224,
+      "mtimeUtc": "2026-12-02T09:36:27.428Z",
+      "sha256": "5063a611a7e816c76f3d57303ac83150c814769e609c68dd977d21128cdb12cb"
+    },
+    {
+      "path": "app/api/payments/intent/route.ts",
+      "bytes": 8689,
+      "mtimeUtc": "2026-12-02T09:36:27.428Z",
+      "sha256": "374eec3b2abdb208619e4916f14575e76945505cdfd04c5fa75328b795084847"
+    },
+    {
+      "path": "app/api/payments/refund/route.ts",
+      "bytes": 3450,
+      "mtimeUtc": "2026-12-02T09:36:27.428Z",
+      "sha256": "378fd0bc24f196886c3da7b8dff231ba94f6c8b8aab45d828c6ced0817bf475d"
+    },
+    {
+      "path": "app/api/payments/webhook/route.ts",
+      "bytes": 1930,
+      "mtimeUtc": "2026-12-02T09:36:27.429Z",
+      "sha256": "f2f65b6c9091d8d844295eb681107331d8e03aa1cd9ab4b33040b2bb154371d5"
+    },
+    {
+      "path": "app/api/ready/route.ts",
+      "bytes": 1382,
+      "mtimeUtc": "2026-12-02T10:10:00.895Z",
+      "sha256": "8e2c3c6152322e41cdbef44f29312ebc29ff843390ad56561ed4613802fde039"
+    },
+    {
+      "path": "app/api/reservations/[id]/route.ts",
+      "bytes": 2613,
+      "mtimeUtc": "2026-12-02T09:36:27.430Z",
+      "sha256": "ede496bc72be35531f3d8e18f1a5c856841085e0824999e45cbb9912e3cde10e"
+    },
+    {
+      "path": "app/api/reservations/ics/route.ts",
+      "bytes": 2988,
+      "mtimeUtc": "2026-12-02T09:36:27.430Z",
+      "sha256": "91d1648e6c74a7938d6ef37326601b7b10b4816cabcc2f7b22e305708f279f82"
+    },
+    {
+      "path": "app/api/reservations/route.ts",
+      "bytes": 4567,
+      "mtimeUtc": "2026-12-02T09:36:27.430Z",
+      "sha256": "344dff5324d6db25bf69f68f47c329d75415c1e5a816a9a93ef5a07945754b07"
+    },
+    {
+      "path": "app/api/rooms/route.ts",
+      "bytes": 2581,
+      "mtimeUtc": "2026-12-02T09:36:27.431Z",
+      "sha256": "b019fca8ed0f26a064ec36e2cc05dc735f3e3b617572ae53aaa29f957c10c814"
+    },
+    {
+      "path": "app/api/telemetry/route.ts",
+      "bytes": 1154,
+      "mtimeUtc": "2026-12-02T09:36:27.431Z",
+      "sha256": "3564919dfc44e8a73c8f956cc008855a134dc74d7e0eeb0143396420af249a1a"
+    },
+    {
+      "path": "app/error.tsx",
+      "bytes": 972,
+      "mtimeUtc": "2026-12-02T09:36:27.431Z",
+      "sha256": "93d0670cb1fb5c31e93e1dbdb733c2f52ef4294c5646fd7b567794aee6885dca"
+    },
+    {
+      "path": "app/events/page.tsx",
+      "bytes": 609,
+      "mtimeUtc": "2026-12-02T09:36:27.431Z",
+      "sha256": "e1c1f94cf69a6f3749cac4ada929fa9f7d2426b872e6ce473cb15adc7047ee2f"
+    },
+    {
+      "path": "app/globals.css",
+      "bytes": 1593,
+      "mtimeUtc": "2026-12-02T09:39:06.281Z",
+      "sha256": "dbae43be5250316f614e7c874c1ad8964d7bd2861b164febc38995b4389e7146"
+    },
+    {
+      "path": "app/layout.tsx",
+      "bytes": 2848,
+      "mtimeUtc": "2026-12-02T09:39:07.590Z",
+      "sha256": "b9f49788e16b299f6d0498bcb6b06d9c9f7deb32e274164155cbb2058ba8c558"
+    },
+    {
+      "path": "app/legal/page.tsx",
+      "bytes": 673,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "7e74f976423c4f6fe430f532a82be441acfd2d700fe6f80e9ec82d9d58d755eb"
+    },
+    {
+      "path": "app/location/page.tsx",
+      "bytes": 624,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "51148b8e9a95ee16216c9d818df23189a8c60b8670de3ebbafd9a968d109ed32"
+    },
+    {
+      "path": "app/manifest.ts",
+      "bytes": 1036,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "95c3d5293c66d49001d9e4bddb0f449a23fbf4ae8652b6829c525b3e964b0bee"
+    },
+    {
+      "path": "app/menu/page.tsx",
+      "bytes": 782,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "609522a395bcbd08d828b75136a2cb3cf09e81c41047d585c5c280e97d63fc78"
+    },
+    {
+      "path": "app/not-found.tsx",
+      "bytes": 1219,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "e80dc22a0ccd30a27a5c48ef613a62b8ff2140a40e807265c627cd4da6e53a5e"
+    },
+    {
+      "path": "app/offers/page.tsx",
+      "bytes": 596,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "c237e5bd55ebef56d4b333fc408d68676608f9bf4dedf90f174f905f1b00ee4f"
+    },
+    {
+      "path": "app/page.tsx",
+      "bytes": 303,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "973da83840f67c2844cc5f9c16341889a054c0ac5e9c6f4a6b4fa4a490628d19"
+    },
+    {
+      "path": "app/providers.tsx",
+      "bytes": 1224,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "5a785f13469b77f757e1aad908ad96635d2fbe0047b2b827e9e7d7d01971916b"
+    },
+    {
+      "path": "app/reservations/page.tsx",
+      "bytes": 831,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "2f519d35dc2069a76fd7027510ea1aeb11aae5e37f54b4a4c1828d3ee033e9c7"
+    },
+    {
+      "path": "app/rooms/page.tsx",
+      "bytes": 782,
+      "mtimeUtc": "2026-12-02T09:36:27.432Z",
+      "sha256": "d1150e7055ebffd3424be67580db3875b678592fa4885e126eea2b71953aa915"
+    },
+    {
+      "path": "app/services/page.tsx",
+      "bytes": 605,
+      "mtimeUtc": "2026-12-02T09:36:27.433Z",
+      "sha256": "9fa95da3f400ddaebfe5921667dae305d16fa495f2451b5cc9c95acb7d1d91da"
+    },
+    {
+      "path": "app/sitemap.ts",
+      "bytes": 735,
+      "mtimeUtc": "2026-12-02T09:36:27.433Z",
+      "sha256": "5c2c8725af41ac31c83f4f26b96b2c2ca797f33da5166585abccea486bde487a"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "bytes": 2325,
+      "mtimeUtc": "2026-12-02T09:10:44.826Z",
+      "sha256": "f44b0fe7093d8da1b9d4558593d09f540938d3060aad8a9d04bac95eeeb1502c"
+    },
+    {
+      "path": "commercial/certificates/.gitkeep",
+      "bytes": 109,
+      "mtimeUtc": "2026-12-02T10:04:16.210Z",
+      "sha256": "4f6d97e9be17ef84032b751d258b9b5dbf093a89bc17e523c9297446da899117"
+    },
+    {
+      "path": "commercial/LICENSE_CERTIFICATE_TEMPLATE.md",
+      "bytes": 2411,
+      "mtimeUtc": "2026-12-02T10:11:23.451Z",
+      "sha256": "ceab6a096a73c73db23a54bc4f60ecd0e942869a9ebf43fa779c6eab89825e97"
+    },
+    {
+      "path": "commercial/LICENSE_ID_SCHEME.md",
+      "bytes": 2758,
+      "mtimeUtc": "2026-12-02T10:11:22.037Z",
+      "sha256": "9505ed38417f3d775627be72b870f87b78a7e74bc64f7945bb2e5bf3c7a8987c"
+    },
+    {
+      "path": "commercial/license-certificate.template.json",
+      "bytes": 1288,
+      "mtimeUtc": "2026-12-02T10:11:23.913Z",
+      "sha256": "7acb2f476c64d05fdf82f6808d9ac3d826ebce4f4012ebe4765a04a3e17b6246"
+    },
+    {
+      "path": "commercial/license-verifier.mjs",
+      "bytes": 6429,
+      "mtimeUtc": "2026-12-02T10:11:26.941Z",
+      "sha256": "386831b19629f3947f18b0283a2ef86548de004ecb3089bc9b2f74c6dc2610e6"
+    },
+    {
+      "path": "commercial/product.json",
+      "bytes": 2188,
+      "mtimeUtc": "2026-12-02T10:09:57.024Z",
+      "sha256": "1f66328123a49e9d98026a863b9ada875c11fa6125c4cd9f1cc5d5f261252447"
+    },
+    {
+      "path": "commercial/records/.gitkeep",
+      "bytes": 108,
+      "mtimeUtc": "2026-12-02T10:04:09.809Z",
+      "sha256": "a1c381a5b8dd6def5bb7223e35eb6f02e2e62a5b311ffb6ae473173684742e6c"
+    },
+    {
+      "path": "commercial/schemas/customer-record.schema.json",
+      "bytes": 1955,
+      "mtimeUtc": "2026-12-02T10:04:09.277Z",
+      "sha256": "ef5c9a3d4944667a7211c1cb2fa74f31fc553a7204240dbceba955d3264885d4"
+    },
+    {
+      "path": "commercial/schemas/purchase-record.schema.json",
+      "bytes": 2390,
+      "mtimeUtc": "2026-12-02T10:11:26.373Z",
+      "sha256": "241feca96892878ae23f0df02ea2122614a61fe59cd5c483f071dbb00342d613"
+    },
+    {
+      "path": "commercial/SUPPORT_POLICY.md",
+      "bytes": 2075,
+      "mtimeUtc": "2026-12-02T10:04:00.796Z",
+      "sha256": "c3e2eeada7a278fe246b0208052106ecce000d060741063c3bea1f2bb26267b6"
+    },
+    {
+      "path": "commercial/UPDATE_POLICY.md",
+      "bytes": 1929,
+      "mtimeUtc": "2026-12-02T10:04:00.442Z",
+      "sha256": "513dc51536f76c883d1230238a074d40ee40a87789f0d0219213494698c2644e"
+    },
+    {
+      "path": "contracts/database-blueprint.sql",
+      "bytes": 7606,
+      "mtimeUtc": "2026-12-02T09:36:27.433Z",
+      "sha256": "1a822ff9d1dd73680df291751ad15bbe92869bbae98f991a2ad6bf01ea6a7004"
+    },
+    {
+      "path": "contracts/erd.md",
+      "bytes": 1313,
+      "mtimeUtc": "2026-12-02T09:10:44.874Z",
+      "sha256": "bb1e960b1065307e07bb2014cc87ef884dd1fe8a00fb59ed5801afdf683d299a"
+    },
+    {
+      "path": "contracts/graphql-schema.graphql",
+      "bytes": 1853,
+      "mtimeUtc": "2026-12-02T09:36:27.433Z",
+      "sha256": "65977515708291b0161b5975b2852b0880cd0db261df73ca6be890ee64c1e0c6"
+    },
+    {
+      "path": "contracts/openapi.yaml",
+      "bytes": 6604,
+      "mtimeUtc": "2026-12-02T09:36:27.434Z",
+      "sha256": "4efd45d1ff5cd8fe41fdc89dd267a14bad7d642480d34728df623776ee1ecd41"
+    },
+    {
+      "path": "COPYRIGHT_NOTICE.md",
+      "bytes": 1367,
+      "mtimeUtc": "2026-12-02T09:32:29.545Z",
+      "sha256": "c14b1ad2739a065ed178de5217ef347b2e2643b32cfd3762b2c6125501c2d3c6"
+    },
+    {
+      "path": "DMCA_TAKEDOWN_TEMPLATE.md",
+      "bytes": 2888,
+      "mtimeUtc": "2026-12-02T09:32:42.743Z",
+      "sha256": "c87a359b0118a67852f4062beca96622533817725a53142adaf4dc7951ab12fb"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 337,
+      "mtimeUtc": "2026-12-02T09:10:44.812Z",
+      "sha256": "ec4fe712bc816a16160b8cb598e45f70e87a00f53589acf3efeff7e90b0d97c0"
+    },
+    {
+      "path": "docs/RUNBOOKS.md",
+      "bytes": 1743,
+      "mtimeUtc": "2026-12-02T09:33:19.834Z",
+      "sha256": "1e1774f3413c09b58264e0c8588e89d5e2742cdd73f21e544d18e3fa249d2876"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "bytes": 522,
+      "mtimeUtc": "2026-12-02T09:36:27.434Z",
+      "sha256": "1b56f3f1316121a2c63666c67ce8782650972c4b2df645914de98b03a48dcac9"
+    },
+    {
+      "path": "EVIDENCE_LOG.md",
+      "bytes": 23552,
+      "mtimeUtc": "2026-12-02T09:52:16.772Z",
+      "sha256": "cde118878f0c780bb3874ac775506f19f46b4ef1a6ef80b21d3fa3cbaa574a8c"
+    },
+    {
+      "path": "evidence-manifest.json",
+      "bytes": 33935,
+      "mtimeUtc": "2026-12-02T09:52:16.771Z",
+      "sha256": "5cd154f0a1d535e951935e91221d457e0034011d5e7cffb17c73cee0990d7a73"
+    },
+    {
+      "path": "features/account/AccountPortal.tsx",
+      "bytes": 29791,
+      "mtimeUtc": "2026-12-02T09:36:27.435Z",
+      "sha256": "a83b54d8cd9fd883ceb96f3f1721bd23093c1c3ae7c51bddcf715e320072d2fa"
+    },
+    {
+      "path": "features/admin/ConsoleOverviewAndAnalytics.tsx",
+      "bytes": 11932,
+      "mtimeUtc": "2026-12-02T09:36:27.435Z",
+      "sha256": "cd3f3437c75850b98e18b0e701625f6bd406984e9b1d43642ac53b01aba1eed9"
+    },
+    {
+      "path": "features/admin/GrowthAndPlatformPanel.tsx",
+      "bytes": 27294,
+      "mtimeUtc": "2026-12-02T09:36:27.437Z",
+      "sha256": "cbe9b851d31eaad692b37a50c740efede75bcea9645091e0255089f1bb520298"
+    },
+    {
+      "path": "features/admin/HotelOperationsPanel.tsx",
+      "bytes": 20954,
+      "mtimeUtc": "2026-12-02T09:36:27.437Z",
+      "sha256": "26d4bf977f3ea4f19a6294cd34962c31d1c3fdcddcd3475741b6d267e04156d7"
+    },
+    {
+      "path": "features/admin/RestaurantOperationsPanel.tsx",
+      "bytes": 27331,
+      "mtimeUtc": "2026-12-02T09:36:27.438Z",
+      "sha256": "b8a38f8041e7717ece21e21e454cdb3fbc88f7189ca50bc98942f9e3b2c15571"
+    },
+    {
+      "path": "features/content/AboutTrustExperience.tsx",
+      "bytes": 28491,
+      "mtimeUtc": "2026-12-02T09:48:25.744Z",
+      "sha256": "dea5b9300eeb16cf9b301b3e67ab47962ac1083912e9cd13bcc198b80d054d0f"
+    },
+    {
+      "path": "features/dining/DiningMenuExperience.tsx",
+      "bytes": 29952,
+      "mtimeUtc": "2026-12-02T09:36:27.438Z",
+      "sha256": "2060f2543fabe485310b61a62aa118bdce31669209c079a7dec431ba8f79155c"
+    },
+    {
+      "path": "features/legal/LegalLicensingExperience.tsx",
+      "bytes": 12669,
+      "mtimeUtc": "2026-12-02T09:48:24.539Z",
+      "sha256": "c5116f09d3d22ffefda47049e7402729cd856401907aa377e049fda597c4408e"
+    },
+    {
+      "path": "features/location/EventsLocationExperience.tsx",
+      "bytes": 22585,
+      "mtimeUtc": "2026-12-02T09:39:10.288Z",
+      "sha256": "77a9fac427bfa8806817ddfbbd2948aef9c9bc85033ef7c9fb50498140ccfc09"
+    },
+    {
+      "path": "features/location/LiveChatWidget.tsx",
+      "bytes": 8325,
+      "mtimeUtc": "2026-12-02T09:36:27.439Z",
+      "sha256": "c866cf07129196986c9105bf5c49ac43996279b83ce0d505c001a26fa90c7397"
+    },
+    {
+      "path": "features/offers/OffersLoyaltyExperience.tsx",
+      "bytes": 23381,
+      "mtimeUtc": "2026-12-02T09:39:12.990Z",
+      "sha256": "2f5dcd27faee85a9441d681819c9fdb5ea85fe8e2fc2f58de326b7c3fadc2113"
+    },
+    {
+      "path": "features/ordering/CartCheckoutDrawer.tsx",
+      "bytes": 33425,
+      "mtimeUtc": "2026-12-02T09:39:16.888Z",
+      "sha256": "66852cbe77a49017391355b4cbc3a596c6ddc2c7996ad145aa580a559fba678e"
+    },
+    {
+      "path": "features/reservations/TableReservationExperience.tsx",
+      "bytes": 24072,
+      "mtimeUtc": "2026-12-02T09:39:19.144Z",
+      "sha256": "62f2f099fed007799991873da8330e26fd16da873ace3df95b430909e988bf6b"
+    },
+    {
+      "path": "features/rooms/RoomsBookingExperience.tsx",
+      "bytes": 38488,
+      "mtimeUtc": "2026-12-02T09:39:19.443Z",
+      "sha256": "3e0e530fc2df09d5a67a9e6731a52fba0111538d2ba42e9135e6bbe7e371cf4b"
+    },
+    {
+      "path": "features/services/HotelServicesExperience.tsx",
+      "bytes": 19507,
+      "mtimeUtc": "2026-12-02T09:36:27.442Z",
+      "sha256": "4982d2636d713a94a2fa2d3779a6658533df3be0c2acf2170ce79700e6a82696"
+    },
+    {
+      "path": "firebase-applet-config.json",
+      "bytes": 564,
+      "mtimeUtc": "2026-12-02T09:10:44.834Z",
+      "sha256": "c52bc412378dbdbaea7f0e10bca31d785845eef1873f50d406502ccc8c504873"
+    },
+    {
+      "path": "firebase-blueprint.json",
+      "bytes": 40996,
+      "mtimeUtc": "2026-12-02T09:20:05.881Z",
+      "sha256": "2eb867785edebdc4a2665073d321f1edcfa8ac2e7aeb2476d76afef5622e5cc5"
+    },
+    {
+      "path": "firebase.json",
+      "bytes": 97,
+      "mtimeUtc": "2026-12-02T09:20:05.877Z",
+      "sha256": "e817f89d2f9776ba460ec062be7d40f827b8f910d740cff2522b72232f1cdf5a"
+    },
+    {
+      "path": "firestore.indexes.json",
+      "bytes": 1895,
+      "mtimeUtc": "2026-12-02T09:20:05.884Z",
+      "sha256": "d72e0467313badb149d685b91f78b244c810ddd7aef31094dd1a820ab5c4ef54"
+    },
+    {
+      "path": "firestore.rules",
+      "bytes": 57775,
+      "mtimeUtc": "2026-12-02T09:36:27.442Z",
+      "sha256": "933a48f485349596baaf31ad711a74a95e305d588c1fa7db781d285f8a053211"
+    },
+    {
+      "path": "hooks/use-mobile.ts",
+      "bytes": 752,
+      "mtimeUtc": "2026-12-02T09:36:27.443Z",
+      "sha256": "1b28827f07f3618da0175ea425599250746110ec2d62c5b8cf9d101e1873455d"
+    },
+    {
+      "path": "INTEGRATION.md",
+      "bytes": 1789,
+      "mtimeUtc": "2026-12-02T09:10:44.816Z",
+      "sha256": "3cb2c81a84f88478f7663d76c686c5df5765127ca1f9dc770c728986f71ac80b"
+    },
+    {
+      "path": "IP_AUDIT_AND_INVENTORY.md",
+      "bytes": 5688,
+      "mtimeUtc": "2026-12-02T09:33:19.957Z",
+      "sha256": "384b8febaa56c150b7447393ec4730637af7bae542382830288950307b43f53a"
+    },
+    {
+      "path": "ip-evidence/AI_PROVENANCE.md",
+      "bytes": 1765,
+      "mtimeUtc": "2026-12-02T10:12:11.619Z",
+      "sha256": "8a372f04f4e8f6c842ef3de77cd2e286e484c50695efe0c3dc1881d8b4968517"
+    },
+    {
+      "path": "ip-evidence/ASSET_PROVENANCE.md",
+      "bytes": 6779,
+      "mtimeUtc": "2026-12-02T10:12:11.619Z",
+      "sha256": "355c21a76fccfc0bcce561b870fc947db142868aa64da89c3fd6b2a4a288467b"
+    },
+    {
+      "path": "ip-evidence/CREATION_RECORD.md",
+      "bytes": 1101,
+      "mtimeUtc": "2026-12-02T10:12:11.618Z",
+      "sha256": "197926216f538a60c614a517f0906d481c8867fe15669093e6ff1ad9a8895be3"
+    },
+    {
+      "path": "ip-evidence/GIT_HISTORY.log",
+      "bytes": 332,
+      "mtimeUtc": "2026-12-02T10:12:11.487Z",
+      "sha256": "60ebd891ab3abb2a2d29cc3aa098a6ef6dd565c31b5da47d80e1fd0d198b46f6"
+    },
+    {
+      "path": "ip-evidence/IP_INVENTORY.md",
+      "bytes": 25566,
+      "mtimeUtc": "2026-12-02T10:12:11.745Z",
+      "sha256": "a507ffad7cf15d4e6f7b074d64e24a8dd34a3f851bc11f9787c3a3ddce9e5321"
+    },
+    {
+      "path": "legal/COMMERCIAL_LICENSE.md",
+      "bytes": 5379,
+      "mtimeUtc": "2026-12-02T10:09:25.849Z",
+      "sha256": "ae1e32b08d505b8faf0823e5490a14d09dfcf3f4ac15117fd196227f9cc672ae"
+    },
+    {
+      "path": "legal/CONTENT_MODERATION_POLICY.md",
+      "bytes": 3717,
+      "mtimeUtc": "2026-12-02T10:10:43.046Z",
+      "sha256": "ecbe7c1dd47e009c09d392de940993be304bf46d8021f581ccdf7db9aab62361"
+    },
+    {
+      "path": "legal/COPYRIGHT_NOTICE.md",
+      "bytes": 2007,
+      "mtimeUtc": "2026-12-02T10:00:18.102Z",
+      "sha256": "a969b4700cd9c087c5408f0db817fa6aa4eaeae49ea05ff5b8a9b61fa55080d3"
+    },
+    {
+      "path": "legal/EULA.md",
+      "bytes": 5028,
+      "mtimeUtc": "2026-12-02T10:09:21.016Z",
+      "sha256": "1e478cc4ac169745f3f76abe9ba435a5c366161f60253d15a3deaa838ecf7c29"
+    },
+    {
+      "path": "legal/PERMISSIBLE_USE_CHANGELOG.md",
+      "bytes": 2148,
+      "mtimeUtc": "2026-12-02T10:11:17.550Z",
+      "sha256": "3cd2f493f484d51a044273cec21a34a32db9a2158b5bb626fee4620ea847e9ca"
+    },
+    {
+      "path": "legal/PERMISSIBLE_USE_POLICY.md",
+      "bytes": 7583,
+      "mtimeUtc": "2026-12-02T10:09:06.927Z",
+      "sha256": "714dded34d608b311682eb43310bce27e24abfdc0191dbabaf4c23667fa0835f"
+    },
+    {
+      "path": "legal/permissible-use-allowlist.json",
+      "bytes": 9227,
+      "mtimeUtc": "2026-12-02T10:11:12.697Z",
+      "sha256": "a0c27a1f0e17168fe828491d5804765bd71c6994a3e717f8654accf3d8f11976"
+    },
+    {
+      "path": "legal/permissible-use.json",
+      "bytes": 3966,
+      "mtimeUtc": "2026-12-02T10:09:51.392Z",
+      "sha256": "41187c3c3d4c0094927b889f3191359646b317e5cda2c91e93fd218cfca8269c"
+    },
+    {
+      "path": "legal/REFUND_POLICY.md",
+      "bytes": 1994,
+      "mtimeUtc": "2026-12-02T10:00:30.534Z",
+      "sha256": "07a03f76c87b4ed18bd4b42438715f6a46b706472aadab73c5b682de76bc85e3"
+    },
+    {
+      "path": "legal/TERMS_OF_SALE.md",
+      "bytes": 3414,
+      "mtimeUtc": "2026-12-02T10:09:28.028Z",
+      "sha256": "dbbba9e6d246a5abfa434f280bb56f19d928de6da415af961b62faea5e8646bb"
+    },
+    {
+      "path": "legal/THIRD_PARTY_CATEGORY_CONTROLS.md",
+      "bytes": 2851,
+      "mtimeUtc": "2026-12-02T10:10:39.014Z",
+      "sha256": "64f5da770b1ab4c5062f20eaa90bf3a30340d3a1b8f241e0f1cdf345b8fea13f"
+    },
+    {
+      "path": "legal/THIRD_PARTY_NOTICES.md",
+      "bytes": 5081,
+      "mtimeUtc": "2026-12-02T10:12:11.487Z",
+      "sha256": "00fba4de8e3da863b0b2a44131652d7145964a6453f764e9a759dee28c272c86"
+    },
+    {
+      "path": "legal/TRADEMARK_NOTICE.md",
+      "bytes": 1799,
+      "mtimeUtc": "2026-12-02T10:00:31.391Z",
+      "sha256": "c98923e04799d86d4997f8d242fa24a6f39146d0c8d7e7c6ec8741fea1dad693"
+    },
+    {
+      "path": "lib/utils.ts",
+      "bytes": 317,
+      "mtimeUtc": "2026-12-02T09:36:27.443Z",
+      "sha256": "9ed0c3ab7aadf25aee273f150b2027c4fed813c8f737b875f2c2a4c735750d59"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 4119,
+      "mtimeUtc": "2026-12-02T10:09:13.914Z",
+      "sha256": "8f084136be1bb9290aaf44ba3d036f0af92ea439ab5f5c3865a38e0acd1ea904"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 497,
+      "mtimeUtc": "2026-12-02T10:09:53.449Z",
+      "sha256": "adbb16659822356ddb565c31801d0f3a60fd2f71c7c68bbd00c85969c47fae62"
+    },
+    {
+      "path": "netlify.toml",
+      "bytes": 231,
+      "mtimeUtc": "2026-12-02T09:10:44.877Z",
+      "sha256": "bb2d6de2f271328274c263a709d6597831719ce1bff6792f371a222542dd14fb"
+    },
+    {
+      "path": "next.config.ts",
+      "bytes": 2460,
+      "mtimeUtc": "2026-12-02T09:43:19.267Z",
+      "sha256": "6c5bea944828eda7e8b9a0b803abd8d8bbae4286a6b3d70c065b9eed62dc4adc"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 4342,
+      "mtimeUtc": "2026-12-02T09:33:07.435Z",
+      "sha256": "b83ed1d5ae027b7108eeac8907fb83835b1e65f7842ed3a6e0d22bdfa47d2e30"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2257,
+      "mtimeUtc": "2026-12-02T10:09:55.609Z",
+      "sha256": "b13d426e42a39b4f7cd72ef8296096bad66d12c412804aa4de71657b8f5e1543"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "bytes": 319,
+      "mtimeUtc": "2026-12-02T09:36:27.443Z",
+      "sha256": "dc978beee8c1406b9224da6b9ee85b1ed1b4dfd6f09be4c77808fe283ff40436"
+    },
+    {
+      "path": "public/apple-touch-icon.png",
+      "bytes": 816,
+      "mtimeUtc": "2026-12-02T09:10:44.800Z",
+      "sha256": "a7cfb47445c73a303430318d1491e69782fe904222f4b3edb7193557d76c7857"
+    },
+    {
+      "path": "public/icon.svg",
+      "bytes": 348,
+      "mtimeUtc": "2026-12-02T09:10:44.817Z",
+      "sha256": "cfe784d63ddb2a784a13e0bdebe8230b065ab68f6886ba487f396476fc077cf8"
+    },
+    {
+      "path": "public/images/chef-portrait.jpg",
+      "bytes": 815983,
+      "mtimeUtc": "2026-12-02T09:10:44.809Z",
+      "sha256": "88fb1b913625d0d8577c43194e8cb31a66e075650266fd1f830caf5b8a474a73"
+    },
+    {
+      "path": "public/images/cocktail-sommelier.jpg",
+      "bytes": 856881,
+      "mtimeUtc": "2026-12-02T09:10:44.845Z",
+      "sha256": "562f483587bac2e2da1912e9939240500a10edccf00f95b941898620926d8edb"
+    },
+    {
+      "path": "public/images/dining-signature.jpg",
+      "bytes": 795857,
+      "mtimeUtc": "2026-12-02T09:10:44.784Z",
+      "sha256": "1f24b92c1ef2104a456ca2c5e2988c68c56abd52d0281460fb7689ec68eb126a"
+    },
+    {
+      "path": "public/images/dish-celeriac.jpg",
+      "bytes": 773524,
+      "mtimeUtc": "2026-12-02T09:10:44.881Z",
+      "sha256": "14197ad7460dbec602fc9581c0ed44fd569eccd7cdc9ab8efc0982487228c40b"
+    },
+    {
+      "path": "public/images/dish-dessert.jpg",
+      "bytes": 860270,
+      "mtimeUtc": "2026-12-02T09:10:44.882Z",
+      "sha256": "d52afc2b786ac335b9f28c5565d403b2ef315582575e6329c9d048d20a23e4c5"
+    },
+    {
+      "path": "public/images/dish-turbot.jpg",
+      "bytes": 731398,
+      "mtimeUtc": "2026-12-02T09:10:44.846Z",
+      "sha256": "8e99310ca4c2be86c530b2c1a32e7de6946dabb9cc99432c497d4c3c69fb2d03"
+    },
+    {
+      "path": "public/images/hero-grand-hotel.jpg",
+      "bytes": 1089242,
+      "mtimeUtc": "2026-12-02T09:10:44.801Z",
+      "sha256": "00a86297ed9a0029cf65d3c2096e1bc55cea980e998d9ba2a58a337a26767bad"
+    },
+    {
+      "path": "public/images/spa-thermal.jpg",
+      "bytes": 824208,
+      "mtimeUtc": "2026-12-02T09:10:44.808Z",
+      "sha256": "31e521e4ddd1a11be05576f87f657e9a8d7f6910a9d526543ccc42484d5cce3e"
+    },
+    {
+      "path": "public/images/suite-courtyard.jpg",
+      "bytes": 871665,
+      "mtimeUtc": "2026-12-02T09:10:44.795Z",
+      "sha256": "f638086acc46a08e2618ceed7334804878a79d184bc5551ac18bdd04d998e478"
+    },
+    {
+      "path": "public/images/suite-penthouse.jpg",
+      "bytes": 871366,
+      "mtimeUtc": "2026-12-02T09:10:44.862Z",
+      "sha256": "24f0089dbf3d109f510adb4c3ada03258dbb68c18f824e422ad8ba63d35f5014"
+    },
+    {
+      "path": "public/pwa-192x192.png",
+      "bytes": 893,
+      "mtimeUtc": "2026-12-02T09:10:44.824Z",
+      "sha256": "1ab54d2c38c3e5af0be8232fc80529bb5bbddedb1ea2f8081eb6cb2ad0a24e07"
+    },
+    {
+      "path": "public/pwa-512x512.png",
+      "bytes": 4261,
+      "mtimeUtc": "2026-12-02T09:10:44.829Z",
+      "sha256": "ee5c9c6b1902f75a4490f3e4cf667a8e9047832a034ac0827b37b31b2c241274"
+    },
+    {
+      "path": "public/pwa-maskable-512x512.png",
+      "bytes": 4734,
+      "mtimeUtc": "2026-12-02T09:10:44.855Z",
+      "sha256": "f3e84afb29ff32ad22742a382121fd69e212ebef45b0cb19e66c87989fa2fb5c"
+    },
+    {
+      "path": "public/sw.js",
+      "bytes": 1424,
+      "mtimeUtc": "2026-12-02T09:36:27.443Z",
+      "sha256": "027e1ed465b7006adb5a5bb19f4ea1b76ec19be247d3f7bc0e1a101da8f99e48"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4802,
+      "mtimeUtc": "2026-12-02T10:09:28.614Z",
+      "sha256": "9a54c7c60adcfa54e3b03809bd3d412a2a6122ab9fa190bbcf96f8dcfec2025e"
+    },
+    {
+      "path": "REGISTRATION_GUIDE.md",
+      "bytes": 6441,
+      "mtimeUtc": "2026-12-02T09:33:19.937Z",
+      "sha256": "2e1fb8b438b8f63f9fbaf4c731b8be7eb5fc200fdef36c65a10aa0636487cba2"
+    },
+    {
+      "path": "scripts/apply-copyright-headers.mjs",
+      "bytes": 3413,
+      "mtimeUtc": "2026-12-02T10:04:24.437Z",
+      "sha256": "9e62e510914bf51f285547b92065b634654c3226211ac5413f0cc7523378c78d"
+    },
+    {
+      "path": "scripts/generate-evidence-log.mjs",
+      "bytes": 3625,
+      "mtimeUtc": "2026-12-02T09:36:24.121Z",
+      "sha256": "2ff0588d609d7daa4a78a8d282a7184aefee1d58821e1f4897d612497ec31d75"
+    },
+    {
+      "path": "scripts/generate-ip-evidence.mjs",
+      "bytes": 22693,
+      "mtimeUtc": "2026-12-02T10:12:03.149Z",
+      "sha256": "b59655042a55f6afb2fb30876f98c94be883c475efec7ecf30c8aef4df2212cd"
+    },
+    {
+      "path": "scripts/generate-security-pack.mjs",
+      "bytes": 11389,
+      "mtimeUtc": "2026-12-02T10:12:04.344Z",
+      "sha256": "ffc974618afdbd865d0ba983ce8d0cbfed6212b4cad65bd67e154fe8e5506490"
+    },
+    {
+      "path": "scripts/scan-permissible-use.mjs",
+      "bytes": 10340,
+      "mtimeUtc": "2026-12-02T10:10:30.693Z",
+      "sha256": "56181268a380976927313f529562cd4e42bcb62d3ba99a468a8f494bf17b7aa5"
+    },
+    {
+      "path": "scripts/scan-secrets.mjs",
+      "bytes": 5725,
+      "mtimeUtc": "2026-12-02T10:04:00.592Z",
+      "sha256": "1ccda36363f32070af193eee268194d850719ba4b2324412b7b15a96468b73f1"
+    },
+    {
+      "path": "security_spec.md",
+      "bytes": 4861,
+      "mtimeUtc": "2026-12-02T09:32:18.610Z",
+      "sha256": "f463ce4005c644467f0ef7cefbd04caa7bc20b2d975a0009e7af0f4ca8d2cafc"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 2138,
+      "mtimeUtc": "2026-12-02T09:32:38.378Z",
+      "sha256": "df19d2924feedce5bd7071e8270467ea3b4263cc62cd4d9238619141a39fe770"
+    },
+    {
+      "path": "security/DEPENDENCY_AUDIT.md",
+      "bytes": 7324,
+      "mtimeUtc": "2026-12-02T10:12:10.434Z",
+      "sha256": "84472b54887af29d49160a9f9efe82de7c7bfbb040894281df163f24bfce9a87"
+    },
+    {
+      "path": "security/dependency-audit.json",
+      "bytes": 11966,
+      "mtimeUtc": "2026-12-02T10:12:10.434Z",
+      "sha256": "d5d076b1388278e7e5fe9a93f4482532ba9cfa005192eacb844dcc918c536438"
+    },
+    {
+      "path": "security/permissible-use-scan.json",
+      "bytes": 192570,
+      "mtimeUtc": "2026-12-02T10:12:11.043Z",
+      "sha256": "858e55cd0611e9d50b90a963774cfb1151f7db0a05c6bfb3c99ef4fe6de10b1d"
+    },
+    {
+      "path": "security/sbom.cdx.json",
+      "bytes": 697148,
+      "mtimeUtc": "2026-12-02T10:12:10.177Z",
+      "sha256": "dce69da0879d196907fdee84b3950e7126cba8d8b18dae822dc3cfdbe0846627"
+    },
+    {
+      "path": "security/SECRETS_POLICY.md",
+      "bytes": 3574,
+      "mtimeUtc": "2026-12-02T10:04:00.592Z",
+      "sha256": "18f1d23dadf9894c40a3c72a212796e83a9e7b65a860fcf94bc42c50b79420ab"
+    },
+    {
+      "path": "security/SECURITY_POLICY.md",
+      "bytes": 3112,
+      "mtimeUtc": "2026-12-02T10:02:40.784Z",
+      "sha256": "c08db2f1ed998973c8a2d9ea0d38f9e76b32a337890c28709dafee9a74a6251c"
+    },
+    {
+      "path": "security/VULNERABILITY_DISCLOSURE.md",
+      "bytes": 2715,
+      "mtimeUtc": "2026-12-02T10:02:41.525Z",
+      "sha256": "edcb3884cdefde6926206177e200df41f3523c3b7351f8c52bb4a76c98637eab"
+    },
+    {
+      "path": "shared/api/adapters/external-adapters.ts",
+      "bytes": 14746,
+      "mtimeUtc": "2026-12-02T09:36:27.443Z",
+      "sha256": "27ce05c44ed7d9a665e8e203c3c0809fee8ec1c18dd2ce3fb9127799d50d4533"
+    },
+    {
+      "path": "shared/api/adapters/firebase-adapter.ts",
+      "bytes": 33145,
+      "mtimeUtc": "2026-12-02T09:36:27.444Z",
+      "sha256": "c7fa5361fa9547220a0c291494b3e28fdf41f387ce8258eb5083e4591dbb092a"
+    },
+    {
+      "path": "shared/api/adapters/mock-adapter.ts",
+      "bytes": 5655,
+      "mtimeUtc": "2026-12-02T09:36:27.444Z",
+      "sha256": "3bbc1e2ca8b43dbbd50f9fb21692b4002766731d7fdaa7233671b2ae90f4d1a7"
+    },
+    {
+      "path": "shared/api/adapters/mock-data.ts",
+      "bytes": 36252,
+      "mtimeUtc": "2026-12-02T09:36:27.445Z",
+      "sha256": "369dd5b22ff186d5f36135bf85764342d753438b539fbc930c69ff44e42e9c5c"
+    },
+    {
+      "path": "shared/api/auth/AuthProvider.tsx",
+      "bytes": 20168,
+      "mtimeUtc": "2026-12-02T09:36:27.446Z",
+      "sha256": "a9e2e53ba33d9826a04e5c766c44a7d71fbd15b42211b81be459312259d28de5"
+    },
+    {
+      "path": "shared/api/contracts/schemas.ts",
+      "bytes": 12691,
+      "mtimeUtc": "2026-12-02T09:36:27.446Z",
+      "sha256": "ff82933c85e86bdc275f3c4e9fd8dee959a07d9e810269e771c2608053706fa9"
+    },
+    {
+      "path": "shared/api/dal/CartProvider.tsx",
+      "bytes": 4974,
+      "mtimeUtc": "2026-12-02T09:36:27.446Z",
+      "sha256": "749497909ab0f58b4379bc13bb1a00f3c311336e0087160862613f67fc4ce00e"
+    },
+    {
+      "path": "shared/api/dal/field-mapper.ts",
+      "bytes": 2652,
+      "mtimeUtc": "2026-12-02T09:36:27.446Z",
+      "sha256": "bf8a42df016078c628dc56b7c161acc56c14950d00c5b170a9708e6d3de36133"
+    },
+    {
+      "path": "shared/api/dal/PlatformDataProvider.tsx",
+      "bytes": 11614,
+      "mtimeUtc": "2026-12-02T09:36:27.446Z",
+      "sha256": "8225fcff03691a7d5f9547cbe4d6b19fa6fca4403e1e8a4ba594af0b126c3973"
+    },
+    {
+      "path": "shared/api/dal/repository.ts",
+      "bytes": 2245,
+      "mtimeUtc": "2026-12-02T09:36:27.447Z",
+      "sha256": "44eb168253c89312dd227157a132d759302a59f2533ab1d73bc120c98494702a"
+    },
+    {
+      "path": "shared/api/payments/payments.ts",
+      "bytes": 2797,
+      "mtimeUtc": "2026-12-02T09:36:27.447Z",
+      "sha256": "89c36bdfad151bb03d14008cb2dc362f77efc51d94badb00e90c759da158fad0"
+    },
+    {
+      "path": "shared/api/rbac/rbac.ts",
+      "bytes": 8437,
+      "mtimeUtc": "2026-12-02T09:36:27.447Z",
+      "sha256": "f4b2ab3e2e4908abff33d18d68b035bb0441217ede970b289fdac4e04e72080e"
+    },
+    {
+      "path": "shared/api/resilience/resilience.ts",
+      "bytes": 6525,
+      "mtimeUtc": "2026-12-02T09:36:27.447Z",
+      "sha256": "7549a0f6d9ee2e57a7f5c56ac3eae2c26f3b4ab323f56f19b05b60f52bcd3f56"
+    },
+    {
+      "path": "shared/api/security/security.ts",
+      "bytes": 1862,
+      "mtimeUtc": "2026-12-02T09:36:27.447Z",
+      "sha256": "4518432ef5c7f18129c15dc5d650d71be489be37c88b0fac1955e80f3ac4e606"
+    },
+    {
+      "path": "shared/config/env.ts",
+      "bytes": 4260,
+      "mtimeUtc": "2026-12-02T10:09:58.173Z",
+      "sha256": "3f57b2590cd5af6889ddb1991944bc70cbb0788f2e6510d278909f914b3304ba"
+    },
+    {
+      "path": "shared/config/tenants.ts",
+      "bytes": 3831,
+      "mtimeUtc": "2026-12-02T09:36:27.448Z",
+      "sha256": "0647dbe06a84ad2695ee5cb3a650585d9751fb826a74ffe7046ee5d0b7d3dd4a"
+    },
+    {
+      "path": "shared/config/third-party-controls.ts",
+      "bytes": 3992,
+      "mtimeUtc": "2026-12-02T10:10:34.084Z",
+      "sha256": "51f6e22bb4d7b98b1bd3fa72149fd1bea6cdfacdf77e60b2dda886c6e6a260a2"
+    },
+    {
+      "path": "shared/firebase/admin-auth.ts",
+      "bytes": 2397,
+      "mtimeUtc": "2026-12-02T09:36:27.448Z",
+      "sha256": "e3bf41af3134742a9ea436989fd6117ff3cec657d693daddc72f21fdabfe7458"
+    },
+    {
+      "path": "shared/firebase/client.ts",
+      "bytes": 2853,
+      "mtimeUtc": "2026-12-02T09:36:27.448Z",
+      "sha256": "44a60158f011d76131239a15b560b82c623a5ec58275d837c371723c97d7f86e"
+    },
+    {
+      "path": "shared/firebase/ErrorBoundary.tsx",
+      "bytes": 2490,
+      "mtimeUtc": "2026-12-02T09:36:27.448Z",
+      "sha256": "7d538cb9f0cf8f220b59458ab2773df5bbaf0bbf4f9967c35a4952a9bf78db50"
+    },
+    {
+      "path": "shared/firebase/firestore-rest.ts",
+      "bytes": 12476,
+      "mtimeUtc": "2026-12-02T09:36:27.448Z",
+      "sha256": "b793e4d330fc470e1fe29c83b7f8746c7dc2cec08baebd907fff62f8f20d2f22"
+    },
+    {
+      "path": "shared/i18n/dictionaries.ts",
+      "bytes": 3455,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "bfacd6df6bce4c9fb1ded08ef77b6a0d2e3f530630cc1bc089586f051c027227"
+    },
+    {
+      "path": "shared/i18n/I18nProvider.tsx",
+      "bytes": 1553,
+      "mtimeUtc": "2026-12-02T09:36:27.448Z",
+      "sha256": "7b43afc22ed65b7572896f1d5131e65db35be80b9b557a0b10133b864b42ffca"
+    },
+    {
+      "path": "shared/lib/email.ts",
+      "bytes": 1987,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "fa204c129363e31b25051e09ccb065f4493c8c3980c65e87f1e86fe8050f3517"
+    },
+    {
+      "path": "shared/lib/hospitality-math.ts",
+      "bytes": 3541,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "af79e23047c63f41209c57f441fd7aff183a09cfc9867e656157e6a690d27d22"
+    },
+    {
+      "path": "shared/lib/ip-protection.ts",
+      "bytes": 3642,
+      "mtimeUtc": "2026-12-02T10:10:00.636Z",
+      "sha256": "2f650b6f756ef45112e024b507035674d732d229ebec26cb124854eec9851d43"
+    },
+    {
+      "path": "shared/lib/permissible-use.ts",
+      "bytes": 4871,
+      "mtimeUtc": "2026-12-02T10:09:51.992Z",
+      "sha256": "e38e8d9368c345b84ec802d36af12295852fbb5624feb28568847c891c571f62"
+    },
+    {
+      "path": "shared/lib/request-security.ts",
+      "bytes": 1139,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "393c5ea1a88611913639cad8b9df5d3ccb0357f1d4e442288e4dddc944addd1e"
+    },
+    {
+      "path": "shared/pwa/PwaSupport.tsx",
+      "bytes": 5667,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "48344633dead300b9f85096c5560733c01f5927203688f40f540fbeebbb156b3"
+    },
+    {
+      "path": "shared/rum/RumObserver.tsx",
+      "bytes": 1874,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "3230c9783aa3f6d8f65ecccc863826dcb498621c3b2b99b40e2e155ff07c5d6f"
+    },
+    {
+      "path": "shared/seo/JsonLd.tsx",
+      "bytes": 2333,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "2fbe0a8709af666159d0908883150d2537a26c6e89220b4f41e346463259b430"
+    },
+    {
+      "path": "shared/theme/ThemeProvider.tsx",
+      "bytes": 3249,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "2a789cb11a651c191520ec5505257f43c780f7a83db97c2b5ccfa359cbd761a6"
+    },
+    {
+      "path": "shared/theme/tokens.ts",
+      "bytes": 1470,
+      "mtimeUtc": "2026-12-02T09:36:27.449Z",
+      "sha256": "fcc92ce9d3c884efaa678d096f0190cfea9321501e9a87737d2491c883be779b"
+    },
+    {
+      "path": "src/assets/images/chef_portrait_1796160975162.jpg",
+      "bytes": 815983,
+      "mtimeUtc": "2026-12-02T09:10:44.839Z",
+      "sha256": "88fb1b913625d0d8577c43194e8cb31a66e075650266fd1f830caf5b8a474a73"
+    },
+    {
+      "path": "src/assets/images/cocktail_sommelier_1796160977559.jpg",
+      "bytes": 856881,
+      "mtimeUtc": "2026-12-02T09:10:44.873Z",
+      "sha256": "562f483587bac2e2da1912e9939240500a10edccf00f95b941898620926d8edb"
+    },
+    {
+      "path": "src/assets/images/dining_signature_dish_1796160975579.jpg",
+      "bytes": 795857,
+      "mtimeUtc": "2026-12-02T09:10:44.882Z",
+      "sha256": "1f24b92c1ef2104a456ca2c5e2988c68c56abd52d0281460fb7689ec68eb126a"
+    },
+    {
+      "path": "src/assets/images/dish_celeriac_tasting_1796162038593.jpg",
+      "bytes": 773524,
+      "mtimeUtc": "2026-12-02T09:10:44.841Z",
+      "sha256": "14197ad7460dbec602fc9581c0ed44fd569eccd7cdc9ab8efc0982487228c40b"
+    },
+    {
+      "path": "src/assets/images/dish_dessert_tart_1796162038151.jpg",
+      "bytes": 860270,
+      "mtimeUtc": "2026-12-02T09:10:44.861Z",
+      "sha256": "d52afc2b786ac335b9f28c5565d403b2ef315582575e6329c9d048d20a23e4c5"
+    },
+    {
+      "path": "src/assets/images/dish_turbot_seafood_1796162037141.jpg",
+      "bytes": 731398,
+      "mtimeUtc": "2026-12-02T09:10:44.807Z",
+      "sha256": "8e99310ca4c2be86c530b2c1a32e7de6946dabb9cc99432c497d4c3c69fb2d03"
+    },
+    {
+      "path": "src/assets/images/hero_grand_hotel_1796160974357.jpg",
+      "bytes": 1089242,
+      "mtimeUtc": "2026-12-02T09:10:44.830Z",
+      "sha256": "00a86297ed9a0029cf65d3c2096e1bc55cea980e998d9ba2a58a337a26767bad"
+    },
+    {
+      "path": "src/assets/images/spa_thermal_sanctuary_1796160976464.jpg",
+      "bytes": 824208,
+      "mtimeUtc": "2026-12-02T09:10:44.814Z",
+      "sha256": "31e521e4ddd1a11be05576f87f657e9a8d7f6910a9d526543ccc42484d5cce3e"
+    },
+    {
+      "path": "src/assets/images/suite_courtyard_junior_1796162038981.jpg",
+      "bytes": 871665,
+      "mtimeUtc": "2026-12-02T09:10:44.868Z",
+      "sha256": "f638086acc46a08e2618ceed7334804878a79d184bc5551ac18bdd04d998e478"
+    },
+    {
+      "path": "src/assets/images/suite_penthouse_interior_1796160975140.jpg",
+      "bytes": 871366,
+      "mtimeUtc": "2026-12-02T09:10:44.781Z",
+      "sha256": "24f0089dbf3d109f510adb4c3ada03258dbb68c18f824e422ad8ba63d35f5014"
+    },
+    {
+      "path": "TERMS_OF_COMMERCIAL_USE.md",
+      "bytes": 3580,
+      "mtimeUtc": "2026-12-02T09:32:25.068Z",
+      "sha256": "ff9c14657ab6f51df52a5924edf69afebeee374f520231730004fbaecdbca4a4"
+    },
+    {
+      "path": "tests/firestore-rules-spec.test.ts",
+      "bytes": 5557,
+      "mtimeUtc": "2026-12-02T09:36:27.450Z",
+      "sha256": "e8c1376a140ae3b999fdcc4603a3b6774dffe86feaa2d853ea36a699c51f34d9"
+    },
+    {
+      "path": "tests/firestore.rules.test.ts",
+      "bytes": 6628,
+      "mtimeUtc": "2026-12-02T09:36:27.450Z",
+      "sha256": "9516e5419f459d1efa0c96a14f69b2bb82658211ac36817fe8e34bbfdbd814d2"
+    },
+    {
+      "path": "tests/hospitality-platform.test.ts",
+      "bytes": 9012,
+      "mtimeUtc": "2026-12-02T09:36:27.450Z",
+      "sha256": "ee971c00d3bf5cc6af39832dccca49ce146f9fa42327cf1349f8149c6b039f04"
+    },
+    {
+      "path": "tests/permissible-use.test.ts",
+      "bytes": 9236,
+      "mtimeUtc": "2026-12-02T10:11:42.806Z",
+      "sha256": "b9b15e03ce3572b202f59f3bfe8a30651e5a2beaf77190c83fcc2750a6f8b2a1"
+    },
+    {
+      "path": "tests/security-compliance.test.ts",
+      "bytes": 7567,
+      "mtimeUtc": "2026-12-02T10:05:10.955Z",
+      "sha256": "6013b34754ea01a8ef38dc21650bb7ea854762042021d166d55612315fdfbcbd"
+    },
+    {
+      "path": "TRADEMARK_NOTICE.md",
+      "bytes": 1978,
+      "mtimeUtc": "2026-12-02T09:32:35.283Z",
+      "sha256": "43cc7ba104bb7193aacbbab7b9f810505113690788111b49d208a15117884d83"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 658,
+      "mtimeUtc": "2026-12-02T09:10:44.778Z",
+      "sha256": "68015f80f40f7f7523e2575b8ddac5f410455a3a9148da9a037df33ed7193c8d"
+    },
+    {
+      "path": "tsconfig.tsbuildinfo",
+      "bytes": 192560,
+      "mtimeUtc": "2026-12-02T10:05:24.060Z",
+      "sha256": "ccd7cda92533da0d5d04b65a6a64622da0fcf3f8a59e33b957a79d1e809285ce"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 445,
+      "mtimeUtc": "2026-12-02T09:31:27.023Z",
+      "sha256": "5c3bc5eb919435e9039298f476c5d8614d119bed65e24a093714139eb7ba7fe7"
+    },
+    {
+      "path": "widgets/admin/AdminConsoleWorkspace.tsx",
+      "bytes": 11872,
+      "mtimeUtc": "2026-12-02T09:36:27.451Z",
+      "sha256": "6c519ae89e6b7dbd8026d2fc1d14d4a4531b947b3c77de25dac626bef08d51be"
+    },
+    {
+      "path": "widgets/home/PublicHomeExperience.tsx",
+      "bytes": 27928,
+      "mtimeUtc": "2026-12-02T09:48:30.725Z",
+      "sha256": "219833b58cfb5b0a043ebb116f98c26abe378dd090747a661715faa3d7100df9"
+    },
+    {
+      "path": "widgets/shell/CommandPalette.tsx",
+      "bytes": 5189,
+      "mtimeUtc": "2026-12-02T09:36:27.452Z",
+      "sha256": "fda744bd77b6e7f07765205d5c22ed5b4b9dc8da08d3ea2765f538d46decad32"
+    },
+    {
+      "path": "widgets/shell/GlobalShell.tsx",
+      "bytes": 31730,
+      "mtimeUtc": "2026-12-02T09:48:29.843Z",
+      "sha256": "b42f5b088d4b7282b202daf0c6930b306247435316cafe24e39194c6a6d0d81f"
+    },
+    {
+      "path": "wrangler.toml",
+      "bytes": 156,
+      "mtimeUtc": "2026-12-02T09:10:44.776Z",
+      "sha256": "4e62b84d202cc58a1cc97d0f1aaf1507f610e86ecdef4fae8665c95d24d9ab06"
+    }
+  ]
+}

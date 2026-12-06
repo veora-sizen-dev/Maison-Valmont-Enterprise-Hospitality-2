@@ -1,0 +1,207 @@
+{
+  "templateNotice": "Template — requires scholarly and legal review.",
+  "schemaVersion": "1.0.0",
+  "ownerReviewer": "[OWNER_LEGAL_NAME]",
+  "scholarlyReference": "[SCHOLARLY_REFERENCE]",
+  "description": "Reviewed allowlist of known non-violating policy/tooling files and pre-existing legacy demo hospitality template identifiers flagged for operator customization prior to halal production launch.",
+  "rules": [
+    {
+      "pathPrefix": "legal/",
+      "categories": ["*"],
+      "reason": "Legal, license, moderation, and permissible-use policy documents must explicitly name prohibited categories in order to prohibit them.",
+      "reviewedStatus": "approved_policy_definition"
+    },
+    {
+      "pathPrefix": "commercial/",
+      "categories": ["*"],
+      "reason": "Commercial licensing templates and schemas reference permissible-use category identifiers and revocation terms.",
+      "reviewedStatus": "approved_policy_definition"
+    },
+    {
+      "pathPrefix": "security/",
+      "categories": ["*"],
+      "reason": "Security policies and generated SBOM/audit/scan reports document compliance checks and third-party package metadata.",
+      "reviewedStatus": "approved_policy_definition"
+    },
+    {
+      "pathPrefix": "ip-evidence/",
+      "categories": ["*"],
+      "reason": "Evidence logs and manifests record filenames and SHA-256 checksums.",
+      "reviewedStatus": "approved_evidence_artifact"
+    },
+    {
+      "pathExact": "LICENSE",
+      "categories": ["*"],
+      "reason": "Root proprietary license explicitly enumerates prohibited use categories.",
+      "reviewedStatus": "approved_policy_definition"
+    },
+    {
+      "pathExact": "README.md",
+      "categories": ["*"],
+      "reason": "Repository README summarizes permissible-use restrictions.",
+      "reviewedStatus": "approved_policy_definition"
+    },
+    {
+      "pathExact": "ABUSE_REPORTING.md",
+      "categories": ["*"],
+      "reason": "Abuse reporting policy enumerates reportable prohibited categories.",
+      "reviewedStatus": "approved_policy_definition"
+    },
+    {
+      "pathExact": "TERMS_OF_COMMERCIAL_USE.md",
+      "categories": ["*"],
+      "reason": "Commercial terms file summarizes prohibited use categories.",
+      "reviewedStatus": "approved_policy_definition"
+    },
+    {
+      "pathExact": "scripts/scan-permissible-use.mjs",
+      "categories": ["*"],
+      "reason": "Compliance scanner defines category detection patterns.",
+      "reviewedStatus": "approved_tooling"
+    },
+    {
+      "pathExact": "shared/lib/permissible-use.ts",
+      "categories": ["*"],
+      "reason": "Optional compliance gate and moderation helper define enumerated prohibited categories.",
+      "reviewedStatus": "approved_tooling"
+    },
+    {
+      "pathExact": "shared/config/third-party-controls.ts",
+      "categories": ["*"],
+      "reason": "Third-party category blocklist enumerates blocked ad and AI harm categories.",
+      "reviewedStatus": "approved_tooling"
+    },
+    {
+      "pathExact": "tests/permissible-use.test.ts",
+      "categories": ["*"],
+      "reason": "Automated test suite supplies synthetic negative fixtures to verify scanner detection.",
+      "reviewedStatus": "approved_test_fixture"
+    },
+    {
+      "pathExact": "NOTICE",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Historical attribution manifest referencing legacy template image filename public/images/cocktail-sommelier.jpg.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "EVIDENCE_LOG.md",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Historical evidence log referencing legacy template image filename public/images/cocktail-sommelier.jpg.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "IP_AUDIT_AND_INVENTORY.md",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Historical IP audit referencing legacy template image filename public/images/cocktail-sommelier.jpg.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "evidence-manifest.json",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Historical manifest listing legacy template asset public/images/cocktail-sommelier.jpg.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "release-manifest.json",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Auto-generated SHA-256 file manifest listing workspace filenames including public/images/cocktail-sommelier.jpg.",
+      "reviewedStatus": "approved_evidence_artifact"
+    },
+    {
+      "pathPrefix": "docs/sale-package/",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Technical due-diligence documentation summarizing workspace artifacts and asset provenance.",
+      "reviewedStatus": "approved_evidence_artifact"
+    },
+    {
+      "pathExact": "firebase-blueprint.json",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing optional menu schema property (winePairing) retained for non-destructive backward compatibility; operators must leave unset or customize to zero-proof pairings.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "firestore.rules",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing Firestore field allowlist key (winePairing) preserved non-destructively.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "shared/api/contracts/schemas.ts",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing optional MenuItemSchema field (winePairing) preserved non-destructively.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "shared/api/adapters/mock-data.ts",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing sample hospitality mock data (sommelier/champagne/winePairing copy) preserved as baseline fixture; operators MUST replace with halal hospitality catalog items in production.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "public/images/cocktail-sommelier.jpg",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing hospitality demo photo filename preserved non-destructively; replace asset prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "app/events/page.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing page metadata keyword in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "app/menu/page.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing page metadata keyword in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "features/content/AboutTrustExperience.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing staff bio demo text in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "features/dining/DiningMenuExperience.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing pairing label reading optional menu field in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "features/location/LiveChatWidget.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing concierge greeting copy in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "features/offers/OffersLoyaltyExperience.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing loyalty perk copy in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "features/rooms/RoomsBookingExperience.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing room extra copy in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "features/services/HotelServicesExperience.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing hotel services demo copy in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "widgets/home/PublicHomeExperience.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing home showcase demo copy in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    },
+    {
+      "pathExact": "widgets/shell/GlobalShell.tsx",
+      "categories": ["intoxicants_drugs"],
+      "reason": "Pre-existing footer/utility copy in legacy hospitality template; customize prior to halal production launch.",
+      "reviewedStatus": "legacy_template_pending_operator_customization"
+    }
+  ]
+}

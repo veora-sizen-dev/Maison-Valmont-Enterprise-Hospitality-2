@@ -1,0 +1,8 @@
+{
+  "name": "Maison Valmont — Enterprise Hospitality Platform",
+  "description": "Production-grade enterprise hospitality platform for luxury hotels and fine-dining restaurants featuring public booking & ordering, guest account portal, operations console, and provider-agnostic data integration.",
+  "license": "SEE LICENSE IN LICENSE",
+  "permissibleUsePolicy": "legal/permissible-use.json",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,242 @@
+# Copyright (c) [YEAR] [OWNER_LEGAL_NAME]. All rights reserved.
+# Licensed under the Proprietary Commercial License (SEE LICENSE IN LICENSE).
+openapi: 3.1.0
+info:
+  title: "[PRODUCT_NAME] — Enterprise Hospitality API"
+  version: 2.0.0
+  description: Commercial Hospitality SaaS REST contract covering Dining, Ordering, Table Reservations, Hotel Rooms & Bookings, Services, Offers, Reviews, Auth, RBAC, Inventory, Staff, Media, Settings, GDPR, and Payments.
+  license:
+    name: Proprietary Commercial License (UNLICENSED / SEE LICENSE IN LICENSE)
+  contact:
+    name: "[OWNER_LEGAL_NAME]"
+    email: "[CONTACT_EMAIL]"
+  x-copyright: "Copyright (c) [YEAR] [OWNER_LEGAL_NAME]. All rights reserved."
+servers:
+  - url: /api
+    description: Next.js Server-Side Hospitality Gateway
+security:
+  - bearerAuth: []
+  - tenantHeader: []
+paths:
+  /health:
+    get:
+      summary: Backend health, Firestore probe, and build fingerprint status
+      responses:
+        "200":
+          description: Service nominal
+  /ready:
+    get:
+      summary: Commercial license and readiness probe
+      responses:
+        "200":
+          description: Ready
+  /admin/bootstrap:
+    get:
+      summary: Inspect first-run workspace initialization status
+      responses:
+        "200":
+          description: Bootstrap status
+    post:
+      summary: Claim initial tenant_owner role once for an uninitialized workspace
+      responses:
+        "201":
+          description: Tenant owner initialized
+  /gdpr:
+    get:
+      summary: Export authenticated guest personal data bundle
+      responses:
+        "200":
+          description: Data export JSON
+    post:
+      summary: Record authenticated guest erasure request
+      responses:
+        "201":
+          description: Erasure request persisted
+  /menu:
+    get:
+      summary: List menu items for a branch
+      parameters:
+        - name: branchId
+          in: query
+          schema: { type: string }
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: mealPeriod
+          in: query
+          schema: { type: string }
+        - name: cursor
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Paginated menu items
+    post:
+      summary: Create a menu item (requires menu:write)
+      responses:
+        "201":
+          description: Menu item created
+  /menu/{id}:
+    patch:
+      summary: Update menu item
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Delete menu item
+      responses:
+        "204":
+          description: Deleted
+  /orders:
+    get:
+      summary: List dining orders
+      responses:
+        "200":
+          description: Order list
+    post:
+      summary: Submit new dining order (idempotent via Idempotency-Key header)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        "201":
+          description: Order accepted
+  /orders/{id}:
+    patch:
+      summary: Advance kitchen/fulfillment order status
+      responses:
+        "200":
+          description: Status updated
+  /reservations:
+    get:
+      summary: List table reservations
+      responses:
+        "200":
+          description: Reservation list
+    post:
+      summary: Create table reservation or waitlist entry
+      responses:
+        "201":
+          description: Reservation confirmed
+  /reservations/{id}:
+    patch:
+      summary: Modify or cancel table reservation
+      responses:
+        "200":
+          description: Updated
+  /rooms:
+    get:
+      summary: List hotel rooms and suites with availability and rate plans
+      responses:
+        "200":
+          description: Room catalog
+  /bookings:
+    get:
+      summary: List hotel stay bookings
+      responses:
+        "200":
+          description: Bookings list
+    post:
+      summary: Create hotel booking with pre-authorization
+      responses:
+        "201":
+          description: Booking confirmed
+  /bookings/{id}:
+    patch:
+      summary: Check-in, check-out, upgrade, or update folio
+      responses:
+        "200":
+          description: Booking updated
+  /offers:
+    get:
+      summary: List active promotions, bundles, and vouchers
+      responses:
+        "200":
+          description: Offers catalog
+    post:
+      summary: Create promotional campaign or coupon
+      responses:
+        "201":
+          description: Offer created
+  /reviews:
+    get:
+      summary: List guest reviews with histogram stats
+      responses:
+        "200":
+          description: Review list
+    post:
+      summary: Submit or moderate guest review
+      responses:
+        "201":
+          description: Review recorded
+  /users:
+    get:
+      summary: List customer/guest CRM profiles
+      responses:
+        "200":
+          description: User profiles
+  /content:
+    get:
+      summary: List editorial stories, events, FAQs, and page blocks
+      responses:
+        "200":
+          description: Content items
+  /media:
+    get:
+      summary: List media library assets
+      responses:
+        "200":
+          description: Media assets
+  /settings:
+    get:
+      summary: Retrieve tenant/branch settings and runtime theme tokens
+      responses:
+        "200":
+          description: Tenant settings
+    patch:
+      summary: Update tenant settings and white-label theme
+      responses:
+        "200":
+          description: Settings updated
+  /staff:
+    get:
+      summary: List staff directory, roles, and shift schedules
+      responses:
+        "200":
+          description: Staff schedule & directory
+  /inventory:
+    get:
+      summary: List F&B stock, housekeeping supplies, and suppliers
+      responses:
+        "200":
+          description: Inventory items
+  /payments/intent:
+    post:
+      summary: Create server-verified Stripe PaymentIntent for dining or hotel checkout
+      responses:
+        "200":
+          description: PaymentIntent clientSecret and breakdown
+  /payments/refund:
+    post:
+      summary: Issue staff-authorized Stripe refund (requires finance or management role)
+      responses:
+        "200":
+          description: Refund processed
+  /payments/webhook:
+    post:
+      summary: Verify Stripe HMAC webhook signature and record payment lifecycle event
+      responses:
+        "200":
+          description: Webhook verified
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    tenantHeader:
+      type: apiKey
+      in: header
+      name: X-Tenant-Id

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maison-valmont.local/schemas/purchase-record.schema.json",
+  "title": "Commercial Purchase & Entitlement Record Schema (Private — Never Distribute)",
+  "description": "Template schema for owner-managed commercial sale ledger entries. Store instantiated records solely in gitignored /commercial/records/ or accounting systems.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "purchaseId",
+    "customerId",
+    "licenseId",
+    "productId",
+    "productVersion",
+    "tier",
+    "currency",
+    "amountMinorUnits",
+    "paymentStatus",
+    "purchasedAtUtc"
+  ],
+  "properties": {
+    "purchaseId": {
+      "type": "string",
+      "pattern": "^PUR-[0-9]{4}-[A-F0-9]{8,}$"
+    },
+    "customerId": {
+      "type": "string",
+      "pattern": "^CUST-[A-F0-9]{8,}$"
+    },
+    "licenseId": {
+      "type": "string",
+      "pattern": "^MV-PE2-(SGL|ENT|SRC)-[0-9]{4}-[A-F0-9]{8}-[A-F0-9]{4}$"
+    },
+    "productId": {
+      "type": "string",
+      "const": "maison-valmont-hospitality-saas"
+    },
+    "productVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["SGL", "ENT", "SRC"]
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "amountMinorUnits": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "taxMinorUnits": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "paymentProcessor": {
+      "type": "string",
+      "enum": ["stripe", "wire_transfer", "invoice_net", "reseller_direct"]
+    },
+    "externalTransactionRef": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "paymentStatus": {
+      "type": "string",
+      "enum": ["paid", "pending", "refunded", "disputed", "revoked"]
+    },
+    "deliveryConfirmedAtUtc": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "supportExpiresAtUtc": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "permissibleUseScope": {
+      "type": "string",
+      "const": "lawful_halal_commercial_only"
+    },
+    "revocationStatus": {
+      "type": "string",
+      "enum": ["active", "suspended", "revoked_breach", "revoked_refund", "expired"]
+    },
+    "purchasedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

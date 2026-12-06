@@ -1,0 +1,1 @@
+# Private customer & purchase records belong here locally and are excluded via .gitignore and package.json.

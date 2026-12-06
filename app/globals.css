@@ -1,0 +1,70 @@
+/*
+ * Copyright (c) [YEAR] [OWNER_LEGAL_NAME]. All rights reserved.
+ * Licensed under the Proprietary Commercial License (SEE LICENSE IN LICENSE).
+ */
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --mv-accent: #1B4D3E;
+  --mv-accent-secondary: #9A7B4F;
+  --mv-bg-light: #FAF9F7;
+  --mv-surface-light: #FFFFFF;
+  --mv-bg-dark: #111110;
+  --mv-surface-dark: #1A1918;
+  --mv-radius: 12px;
+  --mv-font-scale: 1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: calc(16px * var(--mv-font-scale, 1));
+  }
+
+  body {
+    background-color: var(--mv-bg-light);
+    color: #161514;
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  [dir='rtl'] body {
+    font-family: var(--font-arabic), var(--font-body), system-ui, -apple-system, sans-serif;
+  }
+
+  .dark body {
+    background-color: var(--mv-bg-dark);
+    color: #F5F3EF;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

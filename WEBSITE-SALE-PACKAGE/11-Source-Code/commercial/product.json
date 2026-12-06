@@ -1,0 +1,53 @@
+{
+  "templateNotice": "Template — requires owner completion and legal review.",
+  "productId": "maison-valmont-hospitality-saas",
+  "productName": "Maison Valmont — Enterprise Hospitality Platform",
+  "version": "2.0.0",
+  "edition": "Production Edition",
+  "owner": "[OWNER_LEGAL_NAME]",
+  "contactEmail": "[CONTACT_EMAIL]",
+  "jurisdiction": "[JURISDICTION]",
+  "copyrightYear": "[YEAR]",
+  "license": "SEE LICENSE IN LICENSE",
+  "documents": {
+    "copyrightNotice": "legal/COPYRIGHT_NOTICE.md",
+    "eula": "legal/EULA.md",
+    "commercialLicense": "legal/COMMERCIAL_LICENSE.md",
+    "termsOfSale": "legal/TERMS_OF_SALE.md",
+    "refundPolicy": "legal/REFUND_POLICY.md",
+    "thirdPartyNotices": "legal/THIRD_PARTY_NOTICES.md",
+    "trademarkNotice": "legal/TRADEMARK_NOTICE.md",
+    "securityPolicy": "security/SECURITY_POLICY.md",
+    "vulnerabilityDisclosure": "security/VULNERABILITY_DISCLOSURE.md",
+    "supportPolicy": "commercial/SUPPORT_POLICY.md",
+    "updatePolicy": "commercial/UPDATE_POLICY.md",
+    "permissibleUsePolicy": "legal/PERMISSIBLE_USE_POLICY.md",
+    "permissibleUseManifest": "legal/permissible-use.json",
+    "contentModerationPolicy": "legal/CONTENT_MODERATION_POLICY.md"
+  },
+  "permissibleUse": {
+    "policyId": "maison-valmont-permissible-use",
+    "version": "1.0.0",
+    "manifest": "legal/permissible-use.json",
+    "scholarlyReference": "[SCHOLARLY_REFERENCE]",
+    "purposeOnlyRestriction": true,
+    "gateEnabledByDefault": false,
+    "gateEnvFlag": "REQUIRE_PERMISSIBLE_USE_ACCEPTANCE"
+  },
+  "licenseEnforcement": {
+    "enabledByDefault": false,
+    "envFlag": "REQUIRE_LICENSE_KEY",
+    "signingSecretEnv": "LICENSE_SIGNING_SECRET",
+    "verifierModule": "commercial/license-verifier.mjs",
+    "idPattern": "^MV-PE2-(SGL|ENT|SRC)-[0-9]{4}-[A-F0-9]{8}-[A-F0-9]{4}$"
+  },
+  "stack": {
+    "framework": "Next.js (^15.4.9)",
+    "ui": "React (^19.2.1), Tailwind CSS (4.1.11), Lucide React (^0.553.0), Motion (^12.23.24)",
+    "language": "TypeScript (5.9.3)",
+    "validation": "Zod (^4.6.7)",
+    "databaseAndAuth": "Firebase (^13.4.0) & Firebase Admin (^14.5.1)",
+    "payments": "Stripe (^23.2.0)",
+    "ai": "@google/genai (^2.4.0)"
+  }
+}

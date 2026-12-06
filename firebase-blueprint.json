@@ -1,0 +1,734 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Restaurant dish, beverage, wine cellar bottle, or tasting set item scoped to a tenant and branch.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "mealPeriod": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "tasting", "happy_hour", "kids", "beverages", "wine", "desserts"]
+        },
+        "priceCents": { "type": "integer" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "gallery": { "type": "array" },
+        "dietaryTags": { "type": "array" },
+        "allergens": { "type": "array" },
+        "badges": { "type": "array" },
+        "spiceLevel": { "type": "integer" },
+        "calories": { "type": "integer" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatG": { "type": "number" },
+        "ingredients": { "type": "array" },
+        "winePairing": { "type": "string", "maxLength": 200 },
+        "variants": { "type": "array" },
+        "modifiers": { "type": "array" },
+        "available": { "type": "boolean" },
+        "isCombo": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "branchId", "name", "description", "category", "mealPeriod", "priceCents", "currency", "image", "available"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Dining order (dine-in, pickup, delivery, or suite service) owned by an authenticated guest.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "channel": { "type": "string", "enum": ["delivery", "pickup", "dine_in", "room_service"] },
+        "status": { "type": "string", "enum": ["received", "preparing", "ready", "dispatched", "completed", "cancelled"] },
+        "deliveryZone": { "type": "string", "maxLength": 80 },
+        "tableOrRoomNumber": { "type": "string", "maxLength": 40 },
+        "scheduledFor": { "type": "string", "maxLength": 64 },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "items": { "type": "array" },
+        "subtotalCents": { "type": "integer" },
+        "discountCents": { "type": "integer" },
+        "taxCents": { "type": "integer" },
+        "tipCents": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "paymentMethod": { "type": "string", "maxLength": 32 },
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "tenantId", "branchId", "customerName", "channel", "status", "items", "subtotalCents", "taxCents", "totalCents", "currency", "createdAt"]
+    },
+    "DiningTable": {
+      "title": "DiningTable",
+      "description": "Physical dining room table configuration and live floor status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "area": { "type": "string", "enum": ["Main Dining", "Courtyard Terrace", "Chef Counter", "Private Salon"] },
+        "capacity": { "type": "integer" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "status": { "type": "string", "enum": ["available", "occupied", "reserved", "cleaning"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "branchId", "label", "area", "capacity", "x", "y", "status"]
+    },
+    "TableReservation": {
+      "title": "TableReservation",
+      "description": "Guest dining reservation or waitlist record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "guestName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "guestEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "guestPhone": { "type": "string", "minLength": 5, "maxLength": 32 },
+        "partySize": { "type": "integer" },
+        "date": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "maxLength": 10 },
+        "seatingArea": { "type": "string", "enum": ["Main Dining", "Courtyard Terrace", "Chef Counter", "Private Salon"] },
+        "tableId": { "type": "string", "maxLength": 64 },
+        "occasion": { "type": "string", "maxLength": 160 },
+        "reminderOptIn": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["confirmed", "seated", "waitlist", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "tenantId", "branchId", "guestName", "guestEmail", "guestPhone", "partySize", "date", "timeSlot", "seatingArea", "status", "createdAt"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Hotel room or suite inventory definition with rate plans and housekeeping status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomNumber": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Classic", "Deluxe", "Junior Suite", "Penthouse"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "baseRateCents": { "type": "integer" },
+        "maxGuests": { "type": "integer" },
+        "sizeSqm": { "type": "integer" },
+        "bedType": { "type": "string", "maxLength": 80 },
+        "viewType": { "type": "string", "maxLength": 80 },
+        "image": { "type": "string", "maxLength": 512 },
+        "gallery": { "type": "array" },
+        "amenities": { "type": "array" },
+        "housekeepingStatus": { "type": "string", "enum": ["inspected", "clean", "dirty", "maintenance"] },
+        "bestRateGuaranteed": { "type": "boolean" },
+        "ratePlans": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "branchId", "roomNumber", "name", "category", "description", "baseRateCents", "maxGuests", "sizeSqm", "housekeepingStatus", "ratePlans"]
+    },
+    "RoomBooking": {
+      "title": "RoomBooking",
+      "description": "Authenticated hotel suite stay booking and guest folio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "guestName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "guestEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "checkIn": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "checkOut": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "guestsCount": { "type": "integer" },
+        "ratePlanId": { "type": "string", "maxLength": 64 },
+        "extras": { "type": "array" },
+        "specialRequests": { "type": "string", "maxLength": 600 },
+        "earlyCheckIn": { "type": "boolean" },
+        "lateCheckOut": { "type": "boolean" },
+        "subtotalCents": { "type": "integer" },
+        "taxesCents": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "status": { "type": "string", "enum": ["confirmed", "checked_in", "checked_out", "cancelled"] },
+        "confirmationCode": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "folio": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "tenantId", "branchId", "roomId", "roomName", "guestName", "guestEmail", "checkIn", "checkOut", "guestsCount", "ratePlanId", "subtotalCents", "taxesCents", "totalCents", "status", "confirmationCode", "createdAt"]
+    },
+    "AvailabilitySlot": {
+      "title": "AvailabilitySlot",
+      "description": "Non-PII room date range lock projection for public availability checking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "resourceType": { "type": "string", "enum": ["room", "table"] },
+        "resourceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["held", "cancelled"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "tenantId", "branchId", "resourceType", "resourceId", "startDate", "endDate", "status"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional code or package offer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 400 },
+        "domain": { "type": "string", "enum": ["dining", "hotel", "bundle", "spa"] },
+        "discountType": { "type": "string", "enum": ["percent", "fixed_cents"] },
+        "discountValue": { "type": "integer" },
+        "minSpendCents": { "type": "integer" },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "isFlashSale": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "image": { "type": "string", "maxLength": 512 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "code", "title", "domain", "discountType", "discountValue", "validUntil", "active"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified guest review without contact PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "domain": { "type": "string", "enum": ["dining", "hotel", "spa"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "reply": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["published", "pending", "flagged"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "tenantId", "branchId", "authorName", "rating", "domain", "title", "comment", "status", "createdAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Safe non-PII user loyalty profile and preferences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["guest", "customer", "loyalty_member", "waiter_host", "kitchen", "receptionist", "concierge", "housekeeping", "branch_manager", "hotel_manager", "marketing", "finance", "tenant_owner", "super_admin"] },
+        "loyaltyTier": { "type": "string", "enum": ["Explorer", "Connoisseur", "Ambassador"] },
+        "loyaltyPoints": { "type": "integer" },
+        "dietaryPreferences": { "type": "array" },
+        "favoriteDishIds": { "type": "array" },
+        "preferredLocale": { "type": "string", "enum": ["en", "fr", "ar"] },
+        "stayCount": { "type": "integer" },
+        "lifetimeSpendCents": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "fullName", "role", "loyaltyTier", "loyaltyPoints", "preferredLocale"]
+    },
+    "UserPrivatePii": {
+      "title": "UserPrivatePii",
+      "description": "Isolated PII document under users_private/{userId} restricted strictly to owner or admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "savedAddresses": { "type": "array" },
+        "savedPaymentMethods": { "type": "array" },
+        "gdprConsent": { "type": "object" },
+        "mfaEnabled": { "type": "boolean" },
+        "passkeyEnrolled": { "type": "boolean" },
+        "devices": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted server/admin role document granting RBAC admin privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["tenant_owner", "super_admin", "branch_manager", "hotel_manager", "finance", "marketing", "receptionist", "kitchen", "waiter_host", "concierge", "housekeeping"] },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "BootstrapLock": {
+      "title": "BootstrapLock",
+      "description": "One-time non-PII tenant owner initialization lock preventing duplicate admin bootstrap claims.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "initialized": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "initialized", "createdAt"]
+    },
+    "WebhookEvent": {
+      "title": "WebhookEvent",
+      "description": "Processed payment gateway webhook event IDs for idempotency auditing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "provider": { "type": "string", "enum": ["stripe"] },
+        "eventType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["processed", "ignored"] },
+        "processedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "provider", "eventType", "status", "processedAt"]
+    },
+    "ContentItem": {
+      "title": "ContentItem",
+      "description": "CMS articles, events, FAQs, services, and career listings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "type": { "type": "string", "enum": ["blog", "event", "faq", "service", "career", "press"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 32 },
+        "image": { "type": "string", "maxLength": 512 },
+        "metadata": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "type", "title", "slug", "summary", "body", "category", "date"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Publicly referenced media gallery metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 140 },
+        "url": { "type": "string", "maxLength": 512 },
+        "mimeType": { "type": "string", "maxLength": 64 },
+        "dimensions": { "type": "string", "maxLength": 32 },
+        "folder": { "type": "string", "enum": ["rooms", "dining", "spa", "editorial"] },
+        "createdAt": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "title", "url", "mimeType", "folder"]
+    },
+    "TenantSettings": {
+      "title": "TenantSettings",
+      "description": "Tenant storefront configuration, tax/service rates, webhooks, theme tokens, feature flags, and OTA channel sync.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "platformMode": { "type": "string", "enum": ["combined", "restaurant", "hotel"] },
+        "defaultCurrency": { "type": "string", "enum": ["USD", "EUR", "GBP", "CHF", "AED"] },
+        "taxRatePercent": { "type": "number" },
+        "serviceChargePercent": { "type": "number" },
+        "webhooks": { "type": "array" },
+        "pmsProvider": { "type": "string", "maxLength": 80 },
+        "posProvider": { "type": "string", "maxLength": 80 },
+        "channelManager": { "type": "string", "maxLength": 80 },
+        "mapProvider": { "type": "string", "enum": ["svg-vector", "mapbox", "google-maps"] },
+        "themeTokens": { "type": "object" },
+        "featureFlags": { "type": "object" },
+        "channelSync": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "platformMode", "defaultCurrency", "taxRatePercent", "serviceChargePercent"]
+    },
+    "RbacPolicy": {
+      "title": "RbacPolicy",
+      "description": "Persisted RBAC matrix overrides and time-bound grants.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "matrix": { "type": "object" },
+        "grants": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "matrix", "grants"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Hospitality brigade staff shift & department record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "role": { "type": "string", "maxLength": 48 },
+        "department": { "type": "string", "enum": ["Kitchen", "Service", "Front Desk", "Housekeeping", "Management"] },
+        "shift": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["on_duty", "off_duty", "break"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "branchId", "fullName", "email", "role", "department", "shift", "status"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Culinary, cellar, housekeeping, and spa inventory ledger item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sku": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Culinary", "Cellar", "Housekeeping", "Spa"] },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 32 },
+        "reorderPoint": { "type": "number" },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "unitCostCents": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "branchId", "sku", "name", "category", "quantity", "unit", "reorderPoint", "unitCostCents"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Payment charge, pre-auth, split-bill, or refund transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "provider": { "type": "string", "enum": ["stripe", "paypal", "apple_pay", "google_pay", "adyen_regional"] },
+        "type": { "type": "string", "enum": ["charge", "pre_auth", "refund", "split_bill"] },
+        "amountCents": { "type": "integer" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "status": { "type": "string", "enum": ["succeeded", "requires_3ds", "pre_authorized", "refunded", "failed"] },
+        "threeDsVerified": { "type": "boolean" },
+        "vatCents": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "referenceId", "provider", "type", "amountCents", "currency", "status", "vatCents", "createdAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable operational and security audit event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "actorRole": { "type": "string", "maxLength": 48 },
+        "action": { "type": "string", "maxLength": 80 },
+        "resource": { "type": "string", "maxLength": 160 },
+        "branchId": { "type": "string", "maxLength": 64 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "actorRole", "action", "resource", "branchId", "timestamp"]
+    },
+    "ConciergeRequest": {
+      "title": "ConciergeRequest",
+      "description": "Spa, transfer, banquet, or excursion concierge service request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "serviceType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "guestName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "guestEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "preferredDate": { "type": "string", "maxLength": 20 },
+        "details": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "branchId", "serviceType", "guestName", "guestEmail", "preferredDate", "status", "createdAt"]
+    },
+    "ConciergeMessage": {
+      "title": "ConciergeMessage",
+      "description": "Persistent concierge chat thread message owned by authenticated guest.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sender": { "type": "string", "enum": ["guest", "concierge"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "branchId", "sender", "text", "createdAt"]
+    },
+    "GiftVoucher": {
+      "title": "GiftVoucher",
+      "description": "Issued digital gift voucher record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "code": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "amountCents": { "type": "integer" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 400 },
+        "style": { "type": "string", "enum": ["emerald", "obsidian", "travertine"] },
+        "status": { "type": "string", "enum": ["issued", "redeemed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "code", "amountCents", "currency", "recipientName", "style", "status", "createdAt"]
+    },
+    "BundleQuote": {
+      "title": "BundleQuote",
+      "description": "Custom stay + dining bundle reservation quote.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "items": { "type": "array" },
+        "discountPercent": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "status": { "type": "string", "enum": ["saved", "booked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "items", "discountPercent", "totalCents", "status", "createdAt"]
+    },
+    "EventRsvp": {
+      "title": "EventRsvp",
+      "description": "Ticketed dining event RSVP owned by authenticated guest.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "eventTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "seats": { "type": "integer" },
+        "guestEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["confirmed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "eventId", "eventTitle", "branchId", "seats", "guestEmail", "status", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Seasonal cellar & menu newsletter subscription record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "branchId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "email", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Private dining, callback, or general guest inquiry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "branchId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "responded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "branchId", "subject", "name", "email", "message", "status", "createdAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Culinary & hospitality career application.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "roleTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "applicantName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "applicantEmail": { "type": "string", "format": "email", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["submitted", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "roleTitle", "applicantName", "status", "createdAt"]
+    },
+    "ErasureRequest": {
+      "title": "ErasureRequest",
+      "description": "GDPR Article 17 data erasure request log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "requestedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "email", "status", "requestedAt"]
+    }
+  },
+  "firestore": {
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Public restaurant catalog readable by guests, writable only by verified kitchen/branch/admin roles."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Dining orders strictly readable/listable by ownerUid or staff/admin."
+    },
+    "/dining_tables/{tableId}": {
+      "schema": { "$ref": "#/entities/DiningTable" },
+      "description": "Dining floor tables readable for seating selection, writable by host/branch staff/admin."
+    },
+    "/table_reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/TableReservation" },
+      "description": "Table reservations strictly readable/listable by ownerUid or staff/admin."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Hotel room inventory readable publicly, writable by front desk/housekeeping/admin."
+    },
+    "/room_bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/RoomBooking" },
+      "description": "Room bookings strictly readable/listable by ownerUid or hotel staff/admin."
+    },
+    "/availability_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/AvailabilitySlot" },
+      "description": "Non-PII room date holds used for public overlap checking."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Promotional codes and packages readable publicly, writable by marketing/admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Guest reviews without contact PII; verified users can publish reviews, staff/admin can moderate replies."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Safe loyalty summary & preferences strictly readable by owner or admin; role field immutable to non-admins."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivatePii" },
+      "description": "Isolated guest PII (email, phone, addresses, devices, GDPR consent) accessible strictly to owner or admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted role markers mapping verified UIDs to elevated operational roles."
+    },
+    "/content/{contentId}": {
+      "schema": { "$ref": "#/entities/ContentItem" },
+      "description": "Editorial blogs, events, FAQs, and career posts."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Hospitality image asset registry."
+    },
+    "/settings/{tenantId}": {
+      "schema": { "$ref": "#/entities/TenantSettings" },
+      "description": "Tenant storefront settings, currency, tax/service rates, webhooks, theme tokens, feature flags, OTA channel state."
+    },
+    "/rbac_policies/{tenantId}": {
+      "schema": { "$ref": "#/entities/RbacPolicy" },
+      "description": "Persisted RBAC matrix and time-bound grants readable/writable by admins only."
+    },
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff schedule records accessible by staff/admin only."
+    },
+    "/inventory/{inventoryId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Kitchen/cellar/spa inventory accessible by operational staff/admin."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Payment and refund ledger strictly owned by payer or finance/admin."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Immutable operational audit logs (append-only for verified users on own actorUid, readable by admin/audit roles)."
+    },
+    "/concierge_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ConciergeRequest" },
+      "description": "Spa, transfer, and banquet service requests scoped to ownerUid or admin."
+    },
+    "/concierge_threads/{messageId}": {
+      "schema": { "$ref": "#/entities/ConciergeMessage" },
+      "description": "Live concierge chat thread messages scoped to ownerUid or concierge/admin."
+    },
+    "/gift_vouchers/{voucherId}": {
+      "schema": { "$ref": "#/entities/GiftVoucher" },
+      "description": "Issued digital gift vouchers scoped to ownerUid or admin."
+    },
+    "/bundle_quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/BundleQuote" },
+      "description": "Saved custom package bundle quotes scoped to ownerUid or admin."
+    },
+    "/event_rsvps/{rsvpId}": {
+      "schema": { "$ref": "#/entities/EventRsvp" },
+      "description": "Event ticket RSVPs scoped to ownerUid or admin."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription records readable only by admin/marketing."
+    },
+    "/contact_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Contact and callback inquiries scoped to ownerUid or admin."
+    },
+    "/job_applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Career applications scoped to ownerUid or admin."
+    },
+    "/erasure_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ErasureRequest" },
+      "description": "GDPR Article 17 erasure logs scoped to ownerUid or admin."
+    },
+    "/system/bootstrap": {
+      "schema": { "$ref": "#/entities/BootstrapLock" },
+      "description": "Non-PII one-time tenant bootstrap state document."
+    },
+    "/webhook_events/{eventId}": {
+      "schema": { "$ref": "#/entities/WebhookEvent" },
+      "description": "Payment webhook idempotency log accessible only to finance/super-admin roles."
+    }
+  }
+}

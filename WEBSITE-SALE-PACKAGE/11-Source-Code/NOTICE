@@ -1,0 +1,75 @@
+THIRD-PARTY SOFTWARE & ASSET ATTRIBUTIONS NOTICE
+Product: [PRODUCT_NAME]
+Copyright (c) [YEAR] [OWNER_LEGAL_NAME]. All rights reserved.
+
+This proprietary commercial product incorporates the following third-party open-source packages and fonts under permissive licenses compatible with commercial distribution. Nothing in this NOTICE grants any open-source license over the proprietary source code of [OWNER_LEGAL_NAME].
+
+====================================================================
+1. RUNTIME & SDK DEPENDENCIES (npm)
+====================================================================
+- Next.js (next) — MIT License — Vercel, Inc.
+- React (react, react-dom) — MIT License — Meta Platforms, Inc.
+- TypeScript (typescript) — Apache License 2.0 — Microsoft Corporation
+- Firebase JS SDK (firebase) — Apache License 2.0 — Google LLC
+- Firebase Admin SDK (firebase-admin) — Apache License 2.0 — Google LLC
+- Google Gen AI SDK (@google/genai) — Apache License 2.0 — Google LLC
+- Stripe Node SDK (stripe) — MIT License — Stripe, Inc.
+- Zod (zod) — MIT License — Colin McDonnell
+- Motion (motion) — MIT License — Framer B.V.
+- Lucide React (lucide-react) — ISC License — Lucide Contributors
+- @hookform/resolvers — MIT License — React Hook Form
+- class-variance-authority — Apache License 2.0 — Joe Bell
+- clsx — MIT License — Luke Edwards
+- tailwind-merge — MIT License — Dany Castillo
+- autoprefixer / postcss — MIT License — Andrey Sitnik / Evil Martians
+- tsx — MIT License — Hiroki Osame
+- @firebase/eslint-plugin-security-rules — Apache License 2.0 — Google LLC
+- @firebase/rules-unit-testing — Apache License 2.0 — Google LLC
+
+====================================================================
+2. DEVELOPMENT & BUILD TOOLING (devDependencies)
+====================================================================
+- Tailwind CSS (tailwindcss, @tailwindcss/postcss, @tailwindcss/typography) — MIT License
+- tw-animate-css — MIT License
+- ESLint & eslint-config-next — MIT License
+- @types/node, @types/react, @types/react-dom — MIT License
+- firebase-tools — MIT License — Google LLC
+
+====================================================================
+2b. TRANSITIVE PLATFORM OPTIONAL NATIVE ADDONS (Next.js Runtime)
+====================================================================
+- @img/sharp-libvips-linux-x64 (LGPL-3.0-or-later, dynamically linked
+  system/prebuilt shared library used optionally by Next.js `sharp`
+  image optimization at runtime; no source modification and not linked
+  statically into proprietary TypeScript application modules).
+
+====================================================================
+3. TYPOGRAPHY (Google Fonts — Self-Hosted / Next.js Font Loader)
+====================================================================
+- Cormorant Garamond — SIL Open Font License, Version 1.1 (OFL-1.1)
+- Plus Jakarta Sans — SIL Open Font License, Version 1.1 (OFL-1.1)
+- JetBrains Mono — SIL Open Font License, Version 1.1 (OFL-1.1)
+
+====================================================================
+4. PROPRIETARY MEDIA & OWNER-AUTHORED ASSETS
+====================================================================
+The following bespoke visual and icon assets are authored exclusively for [PRODUCT_NAME] and governed by LICENSE (not third-party open-source):
+- public/icon.svg, public/apple-touch-icon.png, public/pwa-192x192.png, public/pwa-512x512.png, public/pwa-maskable-512x512.png
+- public/images/chef-portrait.jpg
+- public/images/cocktail-sommelier.jpg
+- public/images/dining-signature.jpg
+- public/images/dish-celeriac.jpg
+- public/images/dish-dessert.jpg
+- public/images/dish-turbot.jpg
+- public/images/hero-grand-hotel.jpg
+- public/images/spa-thermal.jpg
+- public/images/suite-courtyard.jpg
+- public/images/suite-penthouse.jpg
+- public/sw.js (Service Worker)
+
+====================================================================
+MIT / ISC / APACHE-2.0 NOTICE PRESERVATION
+====================================================================
+Full license texts for MIT, ISC, Apache-2.0, and SIL OFL-1.1 packages are preserved within their installed package distributions in node_modules/ during build and archive packaging.
+
+Contact for third-party compliance or attribution inquiries: [CONTACT_EMAIL]

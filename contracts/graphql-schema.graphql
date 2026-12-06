@@ -1,0 +1,90 @@
+# Copyright (c) [YEAR] [OWNER_LEGAL_NAME]. All rights reserved.
+# Licensed under the Proprietary Commercial License (SEE LICENSE IN LICENSE).
+# Enterprise Hospitality GraphQL Contract
+scalar DateTime
+scalar JSON
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type MenuItem {
+  id: ID!
+  tenantId: String!
+  branchId: String!
+  name: String!
+  category: String!
+  mealPeriod: String!
+  priceCents: Int!
+  currency: String!
+  available: Boolean!
+  dietaryTags: [String!]!
+  allergens: [String!]!
+  badges: [String!]!
+  spiceLevel: Int!
+}
+
+type Order {
+  id: ID!
+  branchId: String!
+  channel: String!
+  status: String!
+  totalCents: Int!
+  currency: String!
+  createdAt: DateTime!
+}
+
+type Reservation {
+  id: ID!
+  branchId: String!
+  guestName: String!
+  partySize: Int!
+  date: String!
+  timeSlot: String!
+  seatingArea: String!
+  tableId: String
+  status: String!
+}
+
+type Room {
+  id: ID!
+  branchId: String!
+  name: String!
+  category: String!
+  baseRateCents: Int!
+  maxGuests: Int!
+  housekeepingStatus: String!
+}
+
+type Booking {
+  id: ID!
+  branchId: String!
+  roomId: String!
+  guestName: String!
+  checkIn: String!
+  checkOut: String!
+  status: String!
+  totalCents: Int!
+}
+
+type Query {
+  menu(branchId: String!, category: String): [MenuItem!]!
+  orders(branchId: String!, status: String): [Order!]!
+  reservations(branchId: String!, date: String): [Reservation!]!
+  rooms(branchId: String!): [Room!]!
+  bookings(branchId: String!): [Booking!]!
+}
+
+type Mutation {
+  createOrder(input: JSON!): Order!
+  updateOrderStatus(id: ID!, status: String!): Order!
+  createReservation(input: JSON!): Reservation!
+  createBooking(input: JSON!): Booking!
+  updateThemeTokens(tenantId: String!, tokens: JSON!): JSON!
+}
+
+type Subscription {
+  orderStatusChanged(branchId: String!): Order!
+  roomAvailabilityChanged(branchId: String!): Room!
+}

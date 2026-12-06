@@ -1,0 +1,1322 @@
+{
+  "productName": "Maison Valmont — Enterprise Hospitality Platform",
+  "version": "2.0.0",
+  "readinessStatus": "Ready-to-Launch",
+  "generatedAtUtc": "2026-12-05T15:08:40.917Z",
+  "sanitizedCredentials": true,
+  "totalFiles": 262,
+  "totalBytes": 38840070,
+  "checksumFile": "SHA256SUMS.txt",
+  "files": [
+    {
+      "path": "01-Overview/README.md",
+      "bytes": 7665,
+      "sha256": "2ce0e73b0b58b625ffdd3e7e3332a56a0b903473fd6626f41e577b0f529fa8ef"
+    },
+    {
+      "path": "02-Features/FEATURES.md",
+      "bytes": 6085,
+      "sha256": "fb5f7094eb857098ad123f6fc14f32800b9d3e03a9a1ad99b6a71d0c158e96c2"
+    },
+    {
+      "path": "03-Technology/TECH_STACK.md",
+      "bytes": 4638,
+      "sha256": "f08bddbb5ba8297cf41cd8012d8fa94b1eb1a2e47f57d7598d1aca8a1c3edc85"
+    },
+    {
+      "path": "04-Installation-Guide/INSTALL.md",
+      "bytes": 2945,
+      "sha256": "915c7a9caf9e21be50474395e58c7b7d633741b983e661977feef5f72bdf2e75"
+    },
+    {
+      "path": "05-User-Manual/USER_MANUAL.md",
+      "bytes": 7296,
+      "sha256": "e37761250e47f2183f4655953b21eba85fc0e61c3a53086837b293bb86dd8b80"
+    },
+    {
+      "path": "06-Architecture/ARCHITECTURE.md",
+      "bytes": 3065,
+      "sha256": "a8e6b117a5ea50aef1ba4a33015de119e509ada6167a462ded6033fd55276a10"
+    },
+    {
+      "path": "07-IP-and-Licenses/OWNERSHIP_AND_LICENSES.md",
+      "bytes": 7778,
+      "sha256": "a641082b4d65c45d6d0213cdf2395918f175ae3675e56d4e9ac43278e9b6468b"
+    },
+    {
+      "path": "08-Analytics/ANALYTICS_REPORT.md",
+      "bytes": 1463,
+      "sha256": "88b7b7b64b04aa1b957e6cc2588ccdf9b34fac040b46a602a618adb42f797670"
+    },
+    {
+      "path": "09-Financials/FINANCIALS.md",
+      "bytes": 1652,
+      "sha256": "f98a1c17384e0858fc7681aa54493b5134e10782bb583bcf83f6644f8ebe9345"
+    },
+    {
+      "path": "10-Assets/ASSETS_INVENTORY.md",
+      "bytes": 3221,
+      "sha256": "d0e2fe2439434476d05b72ebde6f3c8fda4db540c6a39798fb94cf7581be09e9"
+    },
+    {
+      "path": "10-Assets/screenshots/01-home-desktop.png",
+      "bytes": 551571,
+      "sha256": "3e5ffa64b4432da7f909fbabc3e3e2fe721b9a7093e3067cc13d70fc4743c083"
+    },
+    {
+      "path": "10-Assets/screenshots/02-reservations-desktop.png",
+      "bytes": 96656,
+      "sha256": "1475f7f9eb247abe269453c27569bb74bc51cfc19a4c151eaec9303d8128d8b9"
+    },
+    {
+      "path": "10-Assets/screenshots/03-admin-desktop.png",
+      "bytes": 61883,
+      "sha256": "6ac43376b15589267d9b00086096a2b2829abf406b913b675a2b91f772b057e3"
+    },
+    {
+      "path": "10-Assets/screenshots/04-legal-desktop.png",
+      "bytes": 117234,
+      "sha256": "62fb3d1bae4e726b51ce0a1e0448972c6295f4c5a978223f2bf8ff912cbe150f"
+    },
+    {
+      "path": "10-Assets/screenshots/05-menu-desktop.png",
+      "bytes": 82971,
+      "sha256": "8895188af0366a38d301c913b9fa1d6984cb687cccbe87c8caf09edbc54a8785"
+    },
+    {
+      "path": "10-Assets/screenshots/06-rooms-desktop.png",
+      "bytes": 85027,
+      "sha256": "71aa6f15df2e06994eb0d9c379422d0c414aaaad7e470af3d54a8febe999f0e1"
+    },
+    {
+      "path": "10-Assets/screenshots/07-home-mobile.png",
+      "bytes": 164289,
+      "sha256": "19f362e801de05961f444bb544297329a1cba2bdc990a31030527492f5960aa7"
+    },
+    {
+      "path": "11-Source-Code/.env.example",
+      "bytes": 1747,
+      "sha256": "ab66177dbebec9d478f68594c65586c8f85543c0b2e2472be8f81df63cffcff8"
+    },
+    {
+      "path": "11-Source-Code/.eslintrc.json",
+      "bytes": 24,
+      "sha256": "a66f8ca4ad166f1999822967959ede701f895533cee9bff92b4edc92a47e8a25"
+    },
+    {
+      "path": "11-Source-Code/.github/workflows/ci.yml",
+      "bytes": 1454,
+      "sha256": "ebaf168aad6ccfd27479fc361b6e3c3ee1d0ed80af2863afff0d170ce8d00f21"
+    },
+    {
+      "path": "11-Source-Code/.gitignore",
+      "bytes": 324,
+      "sha256": "975e87d16ec3887f22f427a9e470e1172d89f99f326e63d771876c0aa4e43e5f"
+    },
+    {
+      "path": "11-Source-Code/ABUSE_REPORTING.md",
+      "bytes": 2609,
+      "sha256": "65cc7acf6002b2d5a56257b9116bb2fb49bd2f034724552d36168d3b49fb629d"
+    },
+    {
+      "path": "11-Source-Code/app/about/page.tsx",
+      "bytes": 588,
+      "sha256": "4117a0465454bc6828fc2596b42ae35664a0e0ae1b2f076012c9b2555f768f12"
+    },
+    {
+      "path": "11-Source-Code/app/account/page.tsx",
+      "bytes": 570,
+      "sha256": "a24d9531839494d76db57b7d38b0a6c4b153c6e99abf1c6ab76e9119783eeddf"
+    },
+    {
+      "path": "11-Source-Code/app/admin/page.tsx",
+      "bytes": 578,
+      "sha256": "9056b058f588c7dfae2fc564d5aa49ac99dee01907732ac9fda32455a624f0e7"
+    },
+    {
+      "path": "11-Source-Code/app/api/admin/bootstrap/route.ts",
+      "bytes": 4807,
+      "sha256": "774e38e42fd5ac46d830695a4ebf50e87dd5f47d5045e72b853a8bfe664b07a3"
+    },
+    {
+      "path": "11-Source-Code/app/api/auth/verify/route.ts",
+      "bytes": 1031,
+      "sha256": "493dbe98961d404291df05cf62cf4e569602424677a1df7c80c99ca58257a537"
+    },
+    {
+      "path": "11-Source-Code/app/api/bookings/[id]/route.ts",
+      "bytes": 3410,
+      "sha256": "b5016aa08c12f5f629edf0dde8108ad3855f14ca53d4ad353c544475162e6bbb"
+    },
+    {
+      "path": "11-Source-Code/app/api/bookings/route.ts",
+      "bytes": 8102,
+      "sha256": "58348a0ab82786b2a9cfe952446c8a858e0751b282827da4096f834cdec46a42"
+    },
+    {
+      "path": "11-Source-Code/app/api/gdpr/route.ts",
+      "bytes": 3299,
+      "sha256": "29ff1a31a28517a898d475b76556a85efbbc0972bc01782509e87cbdb95c3bef"
+    },
+    {
+      "path": "11-Source-Code/app/api/health/route.ts",
+      "bytes": 1285,
+      "sha256": "d10b9d459e3d74dcb180310283811bdb071e1e8cbb77a4a3deca153d1bea8d55"
+    },
+    {
+      "path": "11-Source-Code/app/api/inquiries/route.ts",
+      "bytes": 10487,
+      "sha256": "54a2490ee78a804fdbe974d9fe8f69ff17d2b549a6150c6e709b2df7e4442a3a"
+    },
+    {
+      "path": "11-Source-Code/app/api/license/verify/route.ts",
+      "bytes": 2715,
+      "sha256": "d2313c54626e3acfcd841189e00c79cd525e16ae7cada9c4f513355a0136ae08"
+    },
+    {
+      "path": "11-Source-Code/app/api/menu/route.ts",
+      "bytes": 2789,
+      "sha256": "a4114cdfbbb0af3da653cc0f65b49168020a2da563a0c06b2e891e4cc8bd62d1"
+    },
+    {
+      "path": "11-Source-Code/app/api/offers/route.ts",
+      "bytes": 2456,
+      "sha256": "e7a49608d0d11b322e6683292eee1af70705003bc3e2db15865d2bbfe069d940"
+    },
+    {
+      "path": "11-Source-Code/app/api/orders/[id]/route.ts",
+      "bytes": 2491,
+      "sha256": "558b33c3ce04709a07ac3976cd44657151e308fc830ae8b5aea1aa49f7b813f8"
+    },
+    {
+      "path": "11-Source-Code/app/api/orders/route.ts",
+      "bytes": 8703,
+      "sha256": "0cc4d4c4939f71ff08fa001fe6011665b4c45a8b00070917a56d33a9666c4e67"
+    },
+    {
+      "path": "11-Source-Code/app/api/payments/intent/route.ts",
+      "bytes": 9203,
+      "sha256": "232ab41f1880970f00d6cf3fff4e610c668612346a48f5461bace2e867ffa491"
+    },
+    {
+      "path": "11-Source-Code/app/api/payments/refund/route.ts",
+      "bytes": 3450,
+      "sha256": "378fd0bc24f196886c3da7b8dff231ba94f6c8b8aab45d828c6ced0817bf475d"
+    },
+    {
+      "path": "11-Source-Code/app/api/payments/webhook/route.ts",
+      "bytes": 3254,
+      "sha256": "302e8b6657e8039cc0f5232070857cf330bc94f73cef449a40bb461aba761e8e"
+    },
+    {
+      "path": "11-Source-Code/app/api/ready/route.ts",
+      "bytes": 1382,
+      "sha256": "8e2c3c6152322e41cdbef44f29312ebc29ff843390ad56561ed4613802fde039"
+    },
+    {
+      "path": "11-Source-Code/app/api/reservations/[id]/route.ts",
+      "bytes": 2613,
+      "sha256": "ede496bc72be35531f3d8e18f1a5c856841085e0824999e45cbb9912e3cde10e"
+    },
+    {
+      "path": "11-Source-Code/app/api/reservations/ics/route.ts",
+      "bytes": 2988,
+      "sha256": "91d1648e6c74a7938d6ef37326601b7b10b4816cabcc2f7b22e305708f279f82"
+    },
+    {
+      "path": "11-Source-Code/app/api/reservations/route.ts",
+      "bytes": 4567,
+      "sha256": "344dff5324d6db25bf69f68f47c329d75415c1e5a816a9a93ef5a07945754b07"
+    },
+    {
+      "path": "11-Source-Code/app/api/rooms/route.ts",
+      "bytes": 2581,
+      "sha256": "b019fca8ed0f26a064ec36e2cc05dc735f3e3b617572ae53aaa29f957c10c814"
+    },
+    {
+      "path": "11-Source-Code/app/api/telemetry/route.ts",
+      "bytes": 1447,
+      "sha256": "4b6d77ac1ab50d86ecebaa25f47cab2fb5985df976a8036976bcc145bba7f8b6"
+    },
+    {
+      "path": "11-Source-Code/app/buy/page.tsx",
+      "bytes": 671,
+      "sha256": "597f31e984e858c71326a910e4fc5387af6e59747a7b87318364ed677bcf24e9"
+    },
+    {
+      "path": "11-Source-Code/app/demo/page.tsx",
+      "bytes": 708,
+      "sha256": "01fb36e4fe12a7699325f8fa387f1d9389d405be8b247cc15ae4ea2de4919329"
+    },
+    {
+      "path": "11-Source-Code/app/error.tsx",
+      "bytes": 972,
+      "sha256": "93d0670cb1fb5c31e93e1dbdb733c2f52ef4294c5646fd7b567794aee6885dca"
+    },
+    {
+      "path": "11-Source-Code/app/events/page.tsx",
+      "bytes": 609,
+      "sha256": "e1c1f94cf69a6f3749cac4ada929fa9f7d2426b872e6ce473cb15adc7047ee2f"
+    },
+    {
+      "path": "11-Source-Code/app/global-error.tsx",
+      "bytes": 1394,
+      "sha256": "3ebfd021c84b54c5a56622321f3b43923c85cc4424a9cc7cf5b317e2e45389e5"
+    },
+    {
+      "path": "11-Source-Code/app/globals.css",
+      "bytes": 1593,
+      "sha256": "dbae43be5250316f614e7c874c1ad8964d7bd2861b164febc38995b4389e7146"
+    },
+    {
+      "path": "11-Source-Code/app/layout.tsx",
+      "bytes": 3010,
+      "sha256": "236e530ca49de4b818ef012f08db30fe46b64625388c275082544598031fe0c5"
+    },
+    {
+      "path": "11-Source-Code/app/legal/page.tsx",
+      "bytes": 673,
+      "sha256": "7e74f976423c4f6fe430f532a82be441acfd2d700fe6f80e9ec82d9d58d755eb"
+    },
+    {
+      "path": "11-Source-Code/app/loading.tsx",
+      "bytes": 746,
+      "sha256": "64dedec2d21aa664175d13d7e9dea809c3aa3262df296a6155dd60fef1d453ba"
+    },
+    {
+      "path": "11-Source-Code/app/location/page.tsx",
+      "bytes": 624,
+      "sha256": "51148b8e9a95ee16216c9d818df23189a8c60b8670de3ebbafd9a968d109ed32"
+    },
+    {
+      "path": "11-Source-Code/app/manifest.ts",
+      "bytes": 1036,
+      "sha256": "95c3d5293c66d49001d9e4bddb0f449a23fbf4ae8652b6829c525b3e964b0bee"
+    },
+    {
+      "path": "11-Source-Code/app/menu/page.tsx",
+      "bytes": 782,
+      "sha256": "609522a395bcbd08d828b75136a2cb3cf09e81c41047d585c5c280e97d63fc78"
+    },
+    {
+      "path": "11-Source-Code/app/not-found.tsx",
+      "bytes": 1219,
+      "sha256": "e80dc22a0ccd30a27a5c48ef613a62b8ff2140a40e807265c627cd4da6e53a5e"
+    },
+    {
+      "path": "11-Source-Code/app/offers/page.tsx",
+      "bytes": 596,
+      "sha256": "c237e5bd55ebef56d4b333fc408d68676608f9bf4dedf90f174f905f1b00ee4f"
+    },
+    {
+      "path": "11-Source-Code/app/page.tsx",
+      "bytes": 303,
+      "sha256": "973da83840f67c2844cc5f9c16341889a054c0ac5e9c6f4a6b4fa4a490628d19"
+    },
+    {
+      "path": "11-Source-Code/app/privacy/page.tsx",
+      "bytes": 8454,
+      "sha256": "af0df2b123a3e025f25fa5dc4d19251a26139afc14dcc488e50885e7537e6e3a"
+    },
+    {
+      "path": "11-Source-Code/app/providers.tsx",
+      "bytes": 1224,
+      "sha256": "5a785f13469b77f757e1aad908ad96635d2fbe0047b2b827e9e7d7d01971916b"
+    },
+    {
+      "path": "11-Source-Code/app/refund-policy/page.tsx",
+      "bytes": 5996,
+      "sha256": "1a1cddf204cf3ec1bab3e1a9fc6a77ac6d5ef8e2d37ea5b94a51d15be6ece941"
+    },
+    {
+      "path": "11-Source-Code/app/reservations/page.tsx",
+      "bytes": 831,
+      "sha256": "2f519d35dc2069a76fd7027510ea1aeb11aae5e37f54b4a4c1828d3ee033e9c7"
+    },
+    {
+      "path": "11-Source-Code/app/robots.ts",
+      "bytes": 590,
+      "sha256": "a1c055a03ce5cc38f6f6247f8ffd4cad354e9d9345e4d8238c8bd13489aa26ee"
+    },
+    {
+      "path": "11-Source-Code/app/rooms/page.tsx",
+      "bytes": 782,
+      "sha256": "d1150e7055ebffd3424be67580db3875b678592fa4885e126eea2b71953aa915"
+    },
+    {
+      "path": "11-Source-Code/app/services/page.tsx",
+      "bytes": 605,
+      "sha256": "9fa95da3f400ddaebfe5921667dae305d16fa495f2451b5cc9c95acb7d1d91da"
+    },
+    {
+      "path": "11-Source-Code/app/sitemap.ts",
+      "bytes": 904,
+      "sha256": "f09f211f478bd886c94bbd6ea08a1b88a9e7918c7afa492d5444badf3b7e451f"
+    },
+    {
+      "path": "11-Source-Code/app/support/page.tsx",
+      "bytes": 627,
+      "sha256": "e500a52bf74674d39b5a4209676c4d17ca6c453f329ee4824b9f55bfd5b57eb5"
+    },
+    {
+      "path": "11-Source-Code/app/terms/page.tsx",
+      "bytes": 6380,
+      "sha256": "7521bb78539e55bb49442f41cea8749afaeccc44814060871b1c917d8dabc249"
+    },
+    {
+      "path": "11-Source-Code/ARCHITECTURE.md",
+      "bytes": 2325,
+      "sha256": "f44b0fe7093d8da1b9d4558593d09f540938d3060aad8a9d04bac95eeeb1502c"
+    },
+    {
+      "path": "11-Source-Code/bun.lock",
+      "bytes": 298416,
+      "sha256": "bcea8711b0823d0c2dfd4d57c71aaf6725b516398a8ca6831e30597885646ff7"
+    },
+    {
+      "path": "11-Source-Code/commercial/certificates/.gitkeep",
+      "bytes": 109,
+      "sha256": "4f6d97e9be17ef84032b751d258b9b5dbf093a89bc17e523c9297446da899117"
+    },
+    {
+      "path": "11-Source-Code/commercial/LICENSE_CERTIFICATE_TEMPLATE.md",
+      "bytes": 2411,
+      "sha256": "ceab6a096a73c73db23a54bc4f60ecd0e942869a9ebf43fa779c6eab89825e97"
+    },
+    {
+      "path": "11-Source-Code/commercial/LICENSE_ID_SCHEME.md",
+      "bytes": 2758,
+      "sha256": "9505ed38417f3d775627be72b870f87b78a7e74bc64f7945bb2e5bf3c7a8987c"
+    },
+    {
+      "path": "11-Source-Code/commercial/license-certificate.template.json",
+      "bytes": 1288,
+      "sha256": "7acb2f476c64d05fdf82f6808d9ac3d826ebce4f4012ebe4765a04a3e17b6246"
+    },
+    {
+      "path": "11-Source-Code/commercial/license-verifier.mjs",
+      "bytes": 6429,
+      "sha256": "386831b19629f3947f18b0283a2ef86548de004ecb3089bc9b2f74c6dc2610e6"
+    },
+    {
+      "path": "11-Source-Code/commercial/product.json",
+      "bytes": 2188,
+      "sha256": "1f66328123a49e9d98026a863b9ada875c11fa6125c4cd9f1cc5d5f261252447"
+    },
+    {
+      "path": "11-Source-Code/commercial/records/.gitkeep",
+      "bytes": 108,
+      "sha256": "a1c381a5b8dd6def5bb7223e35eb6f02e2e62a5b311ffb6ae473173684742e6c"
+    },
+    {
+      "path": "11-Source-Code/commercial/schemas/customer-record.schema.json",
+      "bytes": 1955,
+      "sha256": "ef5c9a3d4944667a7211c1cb2fa74f31fc553a7204240dbceba955d3264885d4"
+    },
+    {
+      "path": "11-Source-Code/commercial/schemas/purchase-record.schema.json",
+      "bytes": 2390,
+      "sha256": "241feca96892878ae23f0df02ea2122614a61fe59cd5c483f071dbb00342d613"
+    },
+    {
+      "path": "11-Source-Code/commercial/SUPPORT_POLICY.md",
+      "bytes": 2075,
+      "sha256": "c3e2eeada7a278fe246b0208052106ecce000d060741063c3bea1f2bb26267b6"
+    },
+    {
+      "path": "11-Source-Code/commercial/UPDATE_POLICY.md",
+      "bytes": 1929,
+      "sha256": "513dc51536f76c883d1230238a074d40ee40a87789f0d0219213494698c2644e"
+    },
+    {
+      "path": "11-Source-Code/contracts/database-blueprint.sql",
+      "bytes": 7606,
+      "sha256": "1a822ff9d1dd73680df291751ad15bbe92869bbae98f991a2ad6bf01ea6a7004"
+    },
+    {
+      "path": "11-Source-Code/contracts/erd.md",
+      "bytes": 1313,
+      "sha256": "bb1e960b1065307e07bb2014cc87ef884dd1fe8a00fb59ed5801afdf683d299a"
+    },
+    {
+      "path": "11-Source-Code/contracts/graphql-schema.graphql",
+      "bytes": 1853,
+      "sha256": "65977515708291b0161b5975b2852b0880cd0db261df73ca6be890ee64c1e0c6"
+    },
+    {
+      "path": "11-Source-Code/contracts/openapi.yaml",
+      "bytes": 6604,
+      "sha256": "4efd45d1ff5cd8fe41fdc89dd267a14bad7d642480d34728df623776ee1ecd41"
+    },
+    {
+      "path": "11-Source-Code/COPYRIGHT_NOTICE.md",
+      "bytes": 1367,
+      "sha256": "c14b1ad2739a065ed178de5217ef347b2e2643b32cfd3762b2c6125501c2d3c6"
+    },
+    {
+      "path": "11-Source-Code/debug.keystore",
+      "bytes": 2650,
+      "sha256": "a8b2dcb1cfd19804e8fe1142b408f5e73f0a26cede8ab2328c1c7eb8ecd9596a"
+    },
+    {
+      "path": "11-Source-Code/DMCA_TAKEDOWN_TEMPLATE.md",
+      "bytes": 2888,
+      "sha256": "c87a359b0118a67852f4062beca96622533817725a53142adaf4dc7951ab12fb"
+    },
+    {
+      "path": "11-Source-Code/Dockerfile",
+      "bytes": 453,
+      "sha256": "9002e9479a4f88a2daeba76248a7dbb03d4c6b87d3549af1bda2b4bae40bcc4c"
+    },
+    {
+      "path": "11-Source-Code/docs/RUNBOOKS.md",
+      "bytes": 2603,
+      "sha256": "a89ec737e3ebe920e939e3103b927c95fa00b0d171fcfb25949fe53c7b1470be"
+    },
+    {
+      "path": "11-Source-Code/docs/sale-package/01-Overview.md",
+      "bytes": 2289,
+      "sha256": "257a527b9cf8117a188779cbac324e0666828692863daad0c1924ec4c8b4a665"
+    },
+    {
+      "path": "11-Source-Code/docs/sale-package/audit-report.md",
+      "bytes": 5995,
+      "sha256": "c4fc305602208fed9a59ce667272f5fb79cb502752d3f013a034ab260eb84ec8"
+    },
+    {
+      "path": "11-Source-Code/docs/sale-package/demo-script.md",
+      "bytes": 4576,
+      "sha256": "557c59cb808a0731901cc2d07ff971db8868c7d2f34143f30fa157c1c5cd31f7"
+    },
+    {
+      "path": "11-Source-Code/docs/sale-package/listing-acquire.md",
+      "bytes": 3126,
+      "sha256": "980f2b1ae44cfbf8e82a5c13ee8a9651b60a031b0c3a4480a78b9affa8c57d7e"
+    },
+    {
+      "path": "11-Source-Code/docs/sale-package/listing-flippa.md",
+      "bytes": 3836,
+      "sha256": "e7dd6d38858916783da3fbb2c45ecb3c45a99bb0409e5cf539ea2fd03b39e345"
+    },
+    {
+      "path": "11-Source-Code/docs/sale-package/transfer-plan.md",
+      "bytes": 4164,
+      "sha256": "2b36b6e5169405f69362ef764522f24eb37bad7b321e04278733d7326e2dda1b"
+    },
+    {
+      "path": "11-Source-Code/docs/sale-package/valuation.md",
+      "bytes": 3742,
+      "sha256": "115c1934165b7f3a6c6a9f527aa978bb4df8d686152db9fe6edc27886a6b33da"
+    },
+    {
+      "path": "11-Source-Code/eslint.config.mjs",
+      "bytes": 551,
+      "sha256": "afdf30fbbf4feec9d4b5cdb381e5d84c862ff8028269d3f305b22dc39719e385"
+    },
+    {
+      "path": "11-Source-Code/EVIDENCE_LOG.md",
+      "bytes": 23552,
+      "sha256": "cde118878f0c780bb3874ac775506f19f46b4ef1a6ef80b21d3fa3cbaa574a8c"
+    },
+    {
+      "path": "11-Source-Code/evidence-manifest.json",
+      "bytes": 33935,
+      "sha256": "5cd154f0a1d535e951935e91221d457e0034011d5e7cffb17c73cee0990d7a73"
+    },
+    {
+      "path": "11-Source-Code/features/account/AccountPortal.tsx",
+      "bytes": 29791,
+      "sha256": "a83b54d8cd9fd883ceb96f3f1721bd23093c1c3ae7c51bddcf715e320072d2fa"
+    },
+    {
+      "path": "11-Source-Code/features/admin/ConsoleOverviewAndAnalytics.tsx",
+      "bytes": 11932,
+      "sha256": "cd3f3437c75850b98e18b0e701625f6bd406984e9b1d43642ac53b01aba1eed9"
+    },
+    {
+      "path": "11-Source-Code/features/admin/GrowthAndPlatformPanel.tsx",
+      "bytes": 27294,
+      "sha256": "cbe9b851d31eaad692b37a50c740efede75bcea9645091e0255089f1bb520298"
+    },
+    {
+      "path": "11-Source-Code/features/admin/HotelOperationsPanel.tsx",
+      "bytes": 20954,
+      "sha256": "26d4bf977f3ea4f19a6294cd34962c31d1c3fdcddcd3475741b6d267e04156d7"
+    },
+    {
+      "path": "11-Source-Code/features/admin/RestaurantOperationsPanel.tsx",
+      "bytes": 27331,
+      "sha256": "b8a38f8041e7717ece21e21e454cdb3fbc88f7189ca50bc98942f9e3b2c15571"
+    },
+    {
+      "path": "11-Source-Code/features/content/AboutTrustExperience.tsx",
+      "bytes": 28491,
+      "sha256": "dea5b9300eeb16cf9b301b3e67ab47962ac1083912e9cd13bcc198b80d054d0f"
+    },
+    {
+      "path": "11-Source-Code/features/demo/ReadOnlyDemoExperience.tsx",
+      "bytes": 17116,
+      "sha256": "555fdfc9466a330cd66a8118277121cd2777aefbdd7f71ab6fe3018af5e2b472"
+    },
+    {
+      "path": "11-Source-Code/features/dining/DiningMenuExperience.tsx",
+      "bytes": 29952,
+      "sha256": "2060f2543fabe485310b61a62aa118bdce31669209c079a7dec431ba8f79155c"
+    },
+    {
+      "path": "11-Source-Code/features/legal/LegalLicensingExperience.tsx",
+      "bytes": 12831,
+      "sha256": "6af33154bb49a849ff47e8df9130190d2eb9826d8c38de07f3478bed372811d4"
+    },
+    {
+      "path": "11-Source-Code/features/location/EventsLocationExperience.tsx",
+      "bytes": 22585,
+      "sha256": "77a9fac427bfa8806817ddfbbd2948aef9c9bc85033ef7c9fb50498140ccfc09"
+    },
+    {
+      "path": "11-Source-Code/features/location/LiveChatWidget.tsx",
+      "bytes": 8325,
+      "sha256": "c866cf07129196986c9105bf5c49ac43996279b83ce0d505c001a26fa90c7397"
+    },
+    {
+      "path": "11-Source-Code/features/offers/OffersLoyaltyExperience.tsx",
+      "bytes": 23381,
+      "sha256": "2f5dcd27faee85a9441d681819c9fdb5ea85fe8e2fc2f58de326b7c3fadc2113"
+    },
+    {
+      "path": "11-Source-Code/features/ordering/CartCheckoutDrawer.tsx",
+      "bytes": 33425,
+      "sha256": "66852cbe77a49017391355b4cbc3a596c6ddc2c7996ad145aa580a559fba678e"
+    },
+    {
+      "path": "11-Source-Code/features/reservations/TableReservationExperience.tsx",
+      "bytes": 24072,
+      "sha256": "62f2f099fed007799991873da8330e26fd16da873ace3df95b430909e988bf6b"
+    },
+    {
+      "path": "11-Source-Code/features/rooms/RoomsBookingExperience.tsx",
+      "bytes": 38488,
+      "sha256": "3e0e530fc2df09d5a67a9e6731a52fba0111538d2ba42e9135e6bbe7e371cf4b"
+    },
+    {
+      "path": "11-Source-Code/features/sale/BuyAcquisitionExperience.tsx",
+      "bytes": 33327,
+      "sha256": "809bec33860e20a9d5511db779cde6e5e8a11d299552e79943a409376d6de31c"
+    },
+    {
+      "path": "11-Source-Code/features/services/HotelServicesExperience.tsx",
+      "bytes": 19507,
+      "sha256": "4982d2636d713a94a2fa2d3779a6658533df3be0c2acf2170ce79700e6a82696"
+    },
+    {
+      "path": "11-Source-Code/features/support/SupportPortalExperience.tsx",
+      "bytes": 14275,
+      "sha256": "eb5c16386594128e5d87bbd83be1b3eb4aac03d70ccef74a2633ee0f9e04a445"
+    },
+    {
+      "path": "11-Source-Code/firebase-applet-config.example.json",
+      "bytes": 419,
+      "sha256": "718b8a1388ab6ce0defc52960225f76e4b589e86e6c44779b1316b71635fe232"
+    },
+    {
+      "path": "11-Source-Code/firebase-applet-config.json",
+      "bytes": 419,
+      "sha256": "718b8a1388ab6ce0defc52960225f76e4b589e86e6c44779b1316b71635fe232"
+    },
+    {
+      "path": "11-Source-Code/firebase-blueprint.json",
+      "bytes": 40996,
+      "sha256": "2eb867785edebdc4a2665073d321f1edcfa8ac2e7aeb2476d76afef5622e5cc5"
+    },
+    {
+      "path": "11-Source-Code/firebase.json",
+      "bytes": 97,
+      "sha256": "e817f89d2f9776ba460ec062be7d40f827b8f910d740cff2522b72232f1cdf5a"
+    },
+    {
+      "path": "11-Source-Code/firestore.indexes.json",
+      "bytes": 1895,
+      "sha256": "d72e0467313badb149d685b91f78b244c810ddd7aef31094dd1a820ab5c4ef54"
+    },
+    {
+      "path": "11-Source-Code/firestore.rules",
+      "bytes": 57775,
+      "sha256": "933a48f485349596baaf31ad711a74a95e305d588c1fa7db781d285f8a053211"
+    },
+    {
+      "path": "11-Source-Code/hooks/use-mobile.ts",
+      "bytes": 752,
+      "sha256": "1b28827f07f3618da0175ea425599250746110ec2d62c5b8cf9d101e1873455d"
+    },
+    {
+      "path": "11-Source-Code/INTEGRATION.md",
+      "bytes": 1789,
+      "sha256": "3cb2c81a84f88478f7663d76c686c5df5765127ca1f9dc770c728986f71ac80b"
+    },
+    {
+      "path": "11-Source-Code/IP_AUDIT_AND_INVENTORY.md",
+      "bytes": 5688,
+      "sha256": "384b8febaa56c150b7447393ec4730637af7bae542382830288950307b43f53a"
+    },
+    {
+      "path": "11-Source-Code/ip-evidence/AI_PROVENANCE.md",
+      "bytes": 1765,
+      "sha256": "8a372f04f4e8f6c842ef3de77cd2e286e484c50695efe0c3dc1881d8b4968517"
+    },
+    {
+      "path": "11-Source-Code/ip-evidence/ASSET_PROVENANCE.md",
+      "bytes": 6779,
+      "sha256": "355c21a76fccfc0bcce561b870fc947db142868aa64da89c3fd6b2a4a288467b"
+    },
+    {
+      "path": "11-Source-Code/ip-evidence/CREATION_RECORD.md",
+      "bytes": 1101,
+      "sha256": "197926216f538a60c614a517f0906d481c8867fe15669093e6ff1ad9a8895be3"
+    },
+    {
+      "path": "11-Source-Code/ip-evidence/IP_INVENTORY.md",
+      "bytes": 25566,
+      "sha256": "a507ffad7cf15d4e6f7b074d64e24a8dd34a3f851bc11f9787c3a3ddce9e5321"
+    },
+    {
+      "path": "11-Source-Code/ip-evidence/release-manifest.json",
+      "bytes": 44981,
+      "sha256": "6334bd4d2a9bc84bc15c3b790dda3b76bcb59f5a47b7f5cb335714ae79526c6f"
+    },
+    {
+      "path": "11-Source-Code/ip-evidence/SHA256SUMS.txt",
+      "bytes": 19647,
+      "sha256": "e10843945cf581c48679883b599f6e6269f30bc0a702d0439131e3da621e4835"
+    },
+    {
+      "path": "11-Source-Code/legal/COMMERCIAL_LICENSE.md",
+      "bytes": 5379,
+      "sha256": "ae1e32b08d505b8faf0823e5490a14d09dfcf3f4ac15117fd196227f9cc672ae"
+    },
+    {
+      "path": "11-Source-Code/legal/CONTENT_MODERATION_POLICY.md",
+      "bytes": 3717,
+      "sha256": "ecbe7c1dd47e009c09d392de940993be304bf46d8021f581ccdf7db9aab62361"
+    },
+    {
+      "path": "11-Source-Code/legal/COPYRIGHT_NOTICE.md",
+      "bytes": 2007,
+      "sha256": "a969b4700cd9c087c5408f0db817fa6aa4eaeae49ea05ff5b8a9b61fa55080d3"
+    },
+    {
+      "path": "11-Source-Code/legal/EULA.md",
+      "bytes": 5028,
+      "sha256": "1e478cc4ac169745f3f76abe9ba435a5c366161f60253d15a3deaa838ecf7c29"
+    },
+    {
+      "path": "11-Source-Code/legal/PERMISSIBLE_USE_CHANGELOG.md",
+      "bytes": 2148,
+      "sha256": "3cd2f493f484d51a044273cec21a34a32db9a2158b5bb626fee4620ea847e9ca"
+    },
+    {
+      "path": "11-Source-Code/legal/PERMISSIBLE_USE_POLICY.md",
+      "bytes": 7583,
+      "sha256": "714dded34d608b311682eb43310bce27e24abfdc0191dbabaf4c23667fa0835f"
+    },
+    {
+      "path": "11-Source-Code/legal/permissible-use-allowlist.json",
+      "bytes": 9774,
+      "sha256": "a839e0135e4435b7d4f73531616f17d8fa786fc2353b90965d392ae0c63951f8"
+    },
+    {
+      "path": "11-Source-Code/legal/permissible-use.json",
+      "bytes": 3966,
+      "sha256": "41187c3c3d4c0094927b889f3191359646b317e5cda2c91e93fd218cfca8269c"
+    },
+    {
+      "path": "11-Source-Code/legal/REFUND_POLICY.md",
+      "bytes": 1994,
+      "sha256": "07a03f76c87b4ed18bd4b42438715f6a46b706472aadab73c5b682de76bc85e3"
+    },
+    {
+      "path": "11-Source-Code/legal/TERMS_OF_SALE.md",
+      "bytes": 3414,
+      "sha256": "dbbba9e6d246a5abfa434f280bb56f19d928de6da415af961b62faea5e8646bb"
+    },
+    {
+      "path": "11-Source-Code/legal/THIRD_PARTY_CATEGORY_CONTROLS.md",
+      "bytes": 2851,
+      "sha256": "64f5da770b1ab4c5062f20eaa90bf3a30340d3a1b8f241e0f1cdf345b8fea13f"
+    },
+    {
+      "path": "11-Source-Code/legal/THIRD_PARTY_NOTICES.md",
+      "bytes": 5081,
+      "sha256": "00fba4de8e3da863b0b2a44131652d7145964a6453f764e9a759dee28c272c86"
+    },
+    {
+      "path": "11-Source-Code/legal/TRADEMARK_NOTICE.md",
+      "bytes": 1799,
+      "sha256": "c98923e04799d86d4997f8d242fa24a6f39146d0c8d7e7c6ec8741fea1dad693"
+    },
+    {
+      "path": "11-Source-Code/lib/utils.ts",
+      "bytes": 317,
+      "sha256": "9ed0c3ab7aadf25aee273f150b2027c4fed813c8f737b875f2c2a4c735750d59"
+    },
+    {
+      "path": "11-Source-Code/LICENSE",
+      "bytes": 4119,
+      "sha256": "8f084136be1bb9290aaf44ba3d036f0af92ea439ab5f5c3865a38e0acd1ea904"
+    },
+    {
+      "path": "11-Source-Code/metadata.json",
+      "bytes": 497,
+      "sha256": "adbb16659822356ddb565c31801d0f3a60fd2f71c7c68bbd00c85969c47fae62"
+    },
+    {
+      "path": "11-Source-Code/middleware.ts",
+      "bytes": 978,
+      "sha256": "ca730a8f8407e8f23e3d08446710ad61ccea79f5f7e162b8fe4788fa49e0a719"
+    },
+    {
+      "path": "11-Source-Code/netlify.toml",
+      "bytes": 944,
+      "sha256": "7519653972b56c34481be9a5a367e147d2268f39401a147200714100874c1954"
+    },
+    {
+      "path": "11-Source-Code/next.config.ts",
+      "bytes": 2589,
+      "sha256": "d8196ed4db9aabb422830b3b1194e61123588f5fe3a7a3a47133e7ca23a86d03"
+    },
+    {
+      "path": "11-Source-Code/NOTICE",
+      "bytes": 4342,
+      "sha256": "b83ed1d5ae027b7108eeac8907fb83835b1e65f7842ed3a6e0d22bdfa47d2e30"
+    },
+    {
+      "path": "11-Source-Code/package.json",
+      "bytes": 2766,
+      "sha256": "7d956ee820dad53d90d2f3c27c7e20e763a5e2a45c1f4273576222ba5254360b"
+    },
+    {
+      "path": "11-Source-Code/postcss.config.mjs",
+      "bytes": 319,
+      "sha256": "dc978beee8c1406b9224da6b9ee85b1ed1b4dfd6f09be4c77808fe283ff40436"
+    },
+    {
+      "path": "11-Source-Code/public/apple-touch-icon.png",
+      "bytes": 816,
+      "sha256": "a7cfb47445c73a303430318d1491e69782fe904222f4b3edb7193557d76c7857"
+    },
+    {
+      "path": "11-Source-Code/public/icon.svg",
+      "bytes": 348,
+      "sha256": "cfe784d63ddb2a784a13e0bdebe8230b065ab68f6886ba487f396476fc077cf8"
+    },
+    {
+      "path": "11-Source-Code/public/images/chef-portrait.jpg",
+      "bytes": 815983,
+      "sha256": "88fb1b913625d0d8577c43194e8cb31a66e075650266fd1f830caf5b8a474a73"
+    },
+    {
+      "path": "11-Source-Code/public/images/cocktail-sommelier.jpg",
+      "bytes": 856881,
+      "sha256": "562f483587bac2e2da1912e9939240500a10edccf00f95b941898620926d8edb"
+    },
+    {
+      "path": "11-Source-Code/public/images/demo/01-home-desktop.png",
+      "bytes": 551571,
+      "sha256": "3e5ffa64b4432da7f909fbabc3e3e2fe721b9a7093e3067cc13d70fc4743c083"
+    },
+    {
+      "path": "11-Source-Code/public/images/demo/02-reservations-desktop.png",
+      "bytes": 96656,
+      "sha256": "1475f7f9eb247abe269453c27569bb74bc51cfc19a4c151eaec9303d8128d8b9"
+    },
+    {
+      "path": "11-Source-Code/public/images/demo/03-admin-desktop.png",
+      "bytes": 61883,
+      "sha256": "6ac43376b15589267d9b00086096a2b2829abf406b913b675a2b91f772b057e3"
+    },
+    {
+      "path": "11-Source-Code/public/images/demo/04-legal-desktop.png",
+      "bytes": 117234,
+      "sha256": "62fb3d1bae4e726b51ce0a1e0448972c6295f4c5a978223f2bf8ff912cbe150f"
+    },
+    {
+      "path": "11-Source-Code/public/images/demo/05-menu-desktop.png",
+      "bytes": 82971,
+      "sha256": "8895188af0366a38d301c913b9fa1d6984cb687cccbe87c8caf09edbc54a8785"
+    },
+    {
+      "path": "11-Source-Code/public/images/demo/06-rooms-desktop.png",
+      "bytes": 85027,
+      "sha256": "71aa6f15df2e06994eb0d9c379422d0c414aaaad7e470af3d54a8febe999f0e1"
+    },
+    {
+      "path": "11-Source-Code/public/images/demo/07-home-mobile.png",
+      "bytes": 164289,
+      "sha256": "19f362e801de05961f444bb544297329a1cba2bdc990a31030527492f5960aa7"
+    },
+    {
+      "path": "11-Source-Code/public/images/dining-signature.jpg",
+      "bytes": 795857,
+      "sha256": "1f24b92c1ef2104a456ca2c5e2988c68c56abd52d0281460fb7689ec68eb126a"
+    },
+    {
+      "path": "11-Source-Code/public/images/dish-celeriac.jpg",
+      "bytes": 773524,
+      "sha256": "14197ad7460dbec602fc9581c0ed44fd569eccd7cdc9ab8efc0982487228c40b"
+    },
+    {
+      "path": "11-Source-Code/public/images/dish-dessert.jpg",
+      "bytes": 860270,
+      "sha256": "d52afc2b786ac335b9f28c5565d403b2ef315582575e6329c9d048d20a23e4c5"
+    },
+    {
+      "path": "11-Source-Code/public/images/dish-turbot.jpg",
+      "bytes": 731398,
+      "sha256": "8e99310ca4c2be86c530b2c1a32e7de6946dabb9cc99432c497d4c3c69fb2d03"
+    },
+    {
+      "path": "11-Source-Code/public/images/hero-grand-hotel.jpg",
+      "bytes": 1089242,
+      "sha256": "00a86297ed9a0029cf65d3c2096e1bc55cea980e998d9ba2a58a337a26767bad"
+    },
+    {
+      "path": "11-Source-Code/public/images/spa-thermal.jpg",
+      "bytes": 824208,
+      "sha256": "31e521e4ddd1a11be05576f87f657e9a8d7f6910a9d526543ccc42484d5cce3e"
+    },
+    {
+      "path": "11-Source-Code/public/images/suite-courtyard.jpg",
+      "bytes": 871665,
+      "sha256": "f638086acc46a08e2618ceed7334804878a79d184bc5551ac18bdd04d998e478"
+    },
+    {
+      "path": "11-Source-Code/public/images/suite-penthouse.jpg",
+      "bytes": 871366,
+      "sha256": "24f0089dbf3d109f510adb4c3ada03258dbb68c18f824e422ad8ba63d35f5014"
+    },
+    {
+      "path": "11-Source-Code/public/pwa-192x192.png",
+      "bytes": 893,
+      "sha256": "1ab54d2c38c3e5af0be8232fc80529bb5bbddedb1ea2f8081eb6cb2ad0a24e07"
+    },
+    {
+      "path": "11-Source-Code/public/pwa-512x512.png",
+      "bytes": 4261,
+      "sha256": "ee5c9c6b1902f75a4490f3e4cf667a8e9047832a034ac0827b37b31b2c241274"
+    },
+    {
+      "path": "11-Source-Code/public/pwa-maskable-512x512.png",
+      "bytes": 4734,
+      "sha256": "f3e84afb29ff32ad22742a382121fd69e212ebef45b0cb19e66c87989fa2fb5c"
+    },
+    {
+      "path": "11-Source-Code/public/sw.js",
+      "bytes": 1424,
+      "sha256": "027e1ed465b7006adb5a5bb19f4ea1b76ec19be247d3f7bc0e1a101da8f99e48"
+    },
+    {
+      "path": "11-Source-Code/README.md",
+      "bytes": 4802,
+      "sha256": "9a54c7c60adcfa54e3b03809bd3d412a2a6122ab9fa190bbcf96f8dcfec2025e"
+    },
+    {
+      "path": "11-Source-Code/REGISTRATION_GUIDE.md",
+      "bytes": 6441,
+      "sha256": "2e1fb8b438b8f63f9fbaf4c731b8be7eb5fc200fdef36c65a10aa0636487cba2"
+    },
+    {
+      "path": "11-Source-Code/scripts/apply-copyright-headers.mjs",
+      "bytes": 3413,
+      "sha256": "9e62e510914bf51f285547b92065b634654c3226211ac5413f0cc7523378c78d"
+    },
+    {
+      "path": "11-Source-Code/scripts/backup-firestore.mjs",
+      "bytes": 3154,
+      "sha256": "619db8a86121be67760c0cf0df95f65e075b9a3aa0f20e910358ab1e82ecbbbc"
+    },
+    {
+      "path": "11-Source-Code/scripts/generate-evidence-log.mjs",
+      "bytes": 3625,
+      "sha256": "2ff0588d609d7daa4a78a8d282a7184aefee1d58821e1f4897d612497ec31d75"
+    },
+    {
+      "path": "11-Source-Code/scripts/generate-ip-evidence.mjs",
+      "bytes": 22693,
+      "sha256": "b59655042a55f6afb2fb30876f98c94be883c475efec7ecf30c8aef4df2212cd"
+    },
+    {
+      "path": "11-Source-Code/scripts/generate-security-pack.mjs",
+      "bytes": 11389,
+      "sha256": "ffc974618afdbd865d0ba983ce8d0cbfed6212b4cad65bd67e154fe8e5506490"
+    },
+    {
+      "path": "11-Source-Code/scripts/release-manifest.mjs",
+      "bytes": 3471,
+      "sha256": "465749789ed1e2f338f9db4f16ca8be7dd46c0cbf91c273e9892e72a782c02a2"
+    },
+    {
+      "path": "11-Source-Code/scripts/scan-permissible-use.mjs",
+      "bytes": 10380,
+      "sha256": "12784d09fcbd1560c12da933685f9fc6a60cd67de36faee77fe8f9d27939551d"
+    },
+    {
+      "path": "11-Source-Code/scripts/scan-secrets.mjs",
+      "bytes": 5739,
+      "sha256": "0728f0ea906bed532f30a63600fe5b27d00e33ee1ad9e41390db8ac00fbacf6a"
+    },
+    {
+      "path": "11-Source-Code/scripts/sync-sale-package.mjs",
+      "bytes": 3860,
+      "sha256": "1a034045c39b4de746283609314abcf7d8a123c5c9d121d164da7afb27bb83ea"
+    },
+    {
+      "path": "11-Source-Code/scripts/verify-release-budgets.mjs",
+      "bytes": 4661,
+      "sha256": "bafbe70f21ae0008e6d7a63b526b190e8a4262a2fc8e8ca33f9c51ddb14cdfcd"
+    },
+    {
+      "path": "11-Source-Code/security_spec.md",
+      "bytes": 4861,
+      "sha256": "f463ce4005c644467f0ef7cefbd04caa7bc20b2d975a0009e7af0f4ca8d2cafc"
+    },
+    {
+      "path": "11-Source-Code/SECURITY.md",
+      "bytes": 2138,
+      "sha256": "df19d2924feedce5bd7071e8270467ea3b4263cc62cd4d9238619141a39fe770"
+    },
+    {
+      "path": "11-Source-Code/security/DEPENDENCY_AUDIT.md",
+      "bytes": 7324,
+      "sha256": "84472b54887af29d49160a9f9efe82de7c7bfbb040894281df163f24bfce9a87"
+    },
+    {
+      "path": "11-Source-Code/security/dependency-audit.json",
+      "bytes": 11966,
+      "sha256": "d5d076b1388278e7e5fe9a93f4482532ba9cfa005192eacb844dcc918c536438"
+    },
+    {
+      "path": "11-Source-Code/security/permissible-use-scan.json",
+      "bytes": 17014236,
+      "sha256": "5ce2a85290510f77bc694cb26f15844a3c2be6ed2f84f4fd346f74d275c7ce2b"
+    },
+    {
+      "path": "11-Source-Code/security/sbom.cdx.json",
+      "bytes": 697148,
+      "sha256": "dce69da0879d196907fdee84b3950e7126cba8d8b18dae822dc3cfdbe0846627"
+    },
+    {
+      "path": "11-Source-Code/security/SECRETS_POLICY.md",
+      "bytes": 3574,
+      "sha256": "18f1d23dadf9894c40a3c72a212796e83a9e7b65a860fcf94bc42c50b79420ab"
+    },
+    {
+      "path": "11-Source-Code/security/SECURITY_POLICY.md",
+      "bytes": 3112,
+      "sha256": "c08db2f1ed998973c8a2d9ea0d38f9e76b32a337890c28709dafee9a74a6251c"
+    },
+    {
+      "path": "11-Source-Code/security/VULNERABILITY_DISCLOSURE.md",
+      "bytes": 2715,
+      "sha256": "edcb3884cdefde6926206177e200df41f3523c3b7351f8c52bb4a76c98637eab"
+    },
+    {
+      "path": "11-Source-Code/shared/api/adapters/external-adapters.ts",
+      "bytes": 14746,
+      "sha256": "27ce05c44ed7d9a665e8e203c3c0809fee8ec1c18dd2ce3fb9127799d50d4533"
+    },
+    {
+      "path": "11-Source-Code/shared/api/adapters/firebase-adapter.ts",
+      "bytes": 33145,
+      "sha256": "c7fa5361fa9547220a0c291494b3e28fdf41f387ce8258eb5083e4591dbb092a"
+    },
+    {
+      "path": "11-Source-Code/shared/api/adapters/mock-adapter.ts",
+      "bytes": 5655,
+      "sha256": "3bbc1e2ca8b43dbbd50f9fb21692b4002766731d7fdaa7233671b2ae90f4d1a7"
+    },
+    {
+      "path": "11-Source-Code/shared/api/adapters/mock-data.ts",
+      "bytes": 36252,
+      "sha256": "369dd5b22ff186d5f36135bf85764342d753438b539fbc930c69ff44e42e9c5c"
+    },
+    {
+      "path": "11-Source-Code/shared/api/auth/AuthProvider.tsx",
+      "bytes": 20168,
+      "sha256": "a9e2e53ba33d9826a04e5c766c44a7d71fbd15b42211b81be459312259d28de5"
+    },
+    {
+      "path": "11-Source-Code/shared/api/contracts/schemas.ts",
+      "bytes": 12691,
+      "sha256": "ff82933c85e86bdc275f3c4e9fd8dee959a07d9e810269e771c2608053706fa9"
+    },
+    {
+      "path": "11-Source-Code/shared/api/dal/CartProvider.tsx",
+      "bytes": 4974,
+      "sha256": "749497909ab0f58b4379bc13bb1a00f3c311336e0087160862613f67fc4ce00e"
+    },
+    {
+      "path": "11-Source-Code/shared/api/dal/field-mapper.ts",
+      "bytes": 2652,
+      "sha256": "bf8a42df016078c628dc56b7c161acc56c14950d00c5b170a9708e6d3de36133"
+    },
+    {
+      "path": "11-Source-Code/shared/api/dal/PlatformDataProvider.tsx",
+      "bytes": 11614,
+      "sha256": "8225fcff03691a7d5f9547cbe4d6b19fa6fca4403e1e8a4ba594af0b126c3973"
+    },
+    {
+      "path": "11-Source-Code/shared/api/dal/repository.ts",
+      "bytes": 2245,
+      "sha256": "44eb168253c89312dd227157a132d759302a59f2533ab1d73bc120c98494702a"
+    },
+    {
+      "path": "11-Source-Code/shared/api/payments/payments.ts",
+      "bytes": 2797,
+      "sha256": "89c36bdfad151bb03d14008cb2dc362f77efc51d94badb00e90c759da158fad0"
+    },
+    {
+      "path": "11-Source-Code/shared/api/rbac/rbac.ts",
+      "bytes": 8437,
+      "sha256": "f4b2ab3e2e4908abff33d18d68b035bb0441217ede970b289fdac4e04e72080e"
+    },
+    {
+      "path": "11-Source-Code/shared/api/resilience/resilience.ts",
+      "bytes": 6525,
+      "sha256": "7549a0f6d9ee2e57a7f5c56ac3eae2c26f3b4ab323f56f19b05b60f52bcd3f56"
+    },
+    {
+      "path": "11-Source-Code/shared/api/security/security.ts",
+      "bytes": 1862,
+      "sha256": "4518432ef5c7f18129c15dc5d650d71be489be37c88b0fac1955e80f3ac4e606"
+    },
+    {
+      "path": "11-Source-Code/shared/config/env.ts",
+      "bytes": 4234,
+      "sha256": "96ed0008e460e46016a81fa6960f458831cccaa9ecf838d60baeb33918a626cf"
+    },
+    {
+      "path": "11-Source-Code/shared/config/tenants.ts",
+      "bytes": 3831,
+      "sha256": "0647dbe06a84ad2695ee5cb3a650585d9751fb826a74ffe7046ee5d0b7d3dd4a"
+    },
+    {
+      "path": "11-Source-Code/shared/config/third-party-controls.ts",
+      "bytes": 3992,
+      "sha256": "51f6e22bb4d7b98b1bd3fa72149fd1bea6cdfacdf77e60b2dda886c6e6a260a2"
+    },
+    {
+      "path": "11-Source-Code/shared/firebase/admin-auth.ts",
+      "bytes": 2450,
+      "sha256": "59dcfcfdd25231452de151aacedbd035d1fefebdb15e84253b4eb28a290ecf0d"
+    },
+    {
+      "path": "11-Source-Code/shared/firebase/client.ts",
+      "bytes": 3665,
+      "sha256": "af4a3c00bf0aeabac43ef758dd0af8e7f5405e84539c6c6b9daec64633d48bae"
+    },
+    {
+      "path": "11-Source-Code/shared/firebase/ErrorBoundary.tsx",
+      "bytes": 2490,
+      "sha256": "7d538cb9f0cf8f220b59458ab2773df5bbaf0bbf4f9967c35a4952a9bf78db50"
+    },
+    {
+      "path": "11-Source-Code/shared/firebase/firestore-rest.ts",
+      "bytes": 12668,
+      "sha256": "6183f20b66c8754033731155bae32d9f16cadbc8e85eb1f8847a3e3da81c4f6f"
+    },
+    {
+      "path": "11-Source-Code/shared/i18n/dictionaries.ts",
+      "bytes": 3455,
+      "sha256": "bfacd6df6bce4c9fb1ded08ef77b6a0d2e3f530630cc1bc089586f051c027227"
+    },
+    {
+      "path": "11-Source-Code/shared/i18n/I18nProvider.tsx",
+      "bytes": 1553,
+      "sha256": "7b43afc22ed65b7572896f1d5131e65db35be80b9b557a0b10133b864b42ffca"
+    },
+    {
+      "path": "11-Source-Code/shared/lib/email.ts",
+      "bytes": 1987,
+      "sha256": "fa204c129363e31b25051e09ccb065f4493c8c3980c65e87f1e86fe8050f3517"
+    },
+    {
+      "path": "11-Source-Code/shared/lib/hospitality-math.ts",
+      "bytes": 3541,
+      "sha256": "af79e23047c63f41209c57f441fd7aff183a09cfc9867e656157e6a690d27d22"
+    },
+    {
+      "path": "11-Source-Code/shared/lib/ip-protection.ts",
+      "bytes": 4309,
+      "sha256": "1657ce1e944a9e136f703031470c5ccc10d4c4893e405b2bd88a3f273905d57e"
+    },
+    {
+      "path": "11-Source-Code/shared/lib/logger.ts",
+      "bytes": 2062,
+      "sha256": "043218f5812e2fc2e3703129bbcfe210b1a6c592a840a0b43b1ba6d3a04ba751"
+    },
+    {
+      "path": "11-Source-Code/shared/lib/permissible-use.ts",
+      "bytes": 4871,
+      "sha256": "e38e8d9368c345b84ec802d36af12295852fbb5624feb28568847c891c571f62"
+    },
+    {
+      "path": "11-Source-Code/shared/lib/request-security.ts",
+      "bytes": 1139,
+      "sha256": "393c5ea1a88611913639cad8b9df5d3ccb0357f1d4e442288e4dddc944addd1e"
+    },
+    {
+      "path": "11-Source-Code/shared/pwa/PwaSupport.tsx",
+      "bytes": 5667,
+      "sha256": "48344633dead300b9f85096c5560733c01f5927203688f40f540fbeebbb156b3"
+    },
+    {
+      "path": "11-Source-Code/shared/rum/RumObserver.tsx",
+      "bytes": 2758,
+      "sha256": "5b4fa34a9dfd548bbc451f906702727a036452ad0b76b3a755555c3f78f44f02"
+    },
+    {
+      "path": "11-Source-Code/shared/seo/JsonLd.tsx",
+      "bytes": 2457,
+      "sha256": "6f38fd45eacd61d2a076e6414019914f184958d9234ef3f4b91f60f465510eb3"
+    },
+    {
+      "path": "11-Source-Code/shared/theme/ThemeProvider.tsx",
+      "bytes": 3249,
+      "sha256": "2a789cb11a651c191520ec5505257f43c780f7a83db97c2b5ccfa359cbd761a6"
+    },
+    {
+      "path": "11-Source-Code/shared/theme/tokens.ts",
+      "bytes": 1470,
+      "sha256": "fcc92ce9d3c884efaa678d096f0190cfea9321501e9a87737d2491c883be779b"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/chef_portrait_1796160975162.jpg",
+      "bytes": 815983,
+      "sha256": "88fb1b913625d0d8577c43194e8cb31a66e075650266fd1f830caf5b8a474a73"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/cocktail_sommelier_1796160977559.jpg",
+      "bytes": 856881,
+      "sha256": "562f483587bac2e2da1912e9939240500a10edccf00f95b941898620926d8edb"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/dining_signature_dish_1796160975579.jpg",
+      "bytes": 795857,
+      "sha256": "1f24b92c1ef2104a456ca2c5e2988c68c56abd52d0281460fb7689ec68eb126a"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/dish_celeriac_tasting_1796162038593.jpg",
+      "bytes": 773524,
+      "sha256": "14197ad7460dbec602fc9581c0ed44fd569eccd7cdc9ab8efc0982487228c40b"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/dish_dessert_tart_1796162038151.jpg",
+      "bytes": 860270,
+      "sha256": "d52afc2b786ac335b9f28c5565d403b2ef315582575e6329c9d048d20a23e4c5"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/dish_turbot_seafood_1796162037141.jpg",
+      "bytes": 731398,
+      "sha256": "8e99310ca4c2be86c530b2c1a32e7de6946dabb9cc99432c497d4c3c69fb2d03"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/hero_grand_hotel_1796160974357.jpg",
+      "bytes": 1089242,
+      "sha256": "00a86297ed9a0029cf65d3c2096e1bc55cea980e998d9ba2a58a337a26767bad"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/spa_thermal_sanctuary_1796160976464.jpg",
+      "bytes": 824208,
+      "sha256": "31e521e4ddd1a11be05576f87f657e9a8d7f6910a9d526543ccc42484d5cce3e"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/suite_courtyard_junior_1796162038981.jpg",
+      "bytes": 871665,
+      "sha256": "f638086acc46a08e2618ceed7334804878a79d184bc5551ac18bdd04d998e478"
+    },
+    {
+      "path": "11-Source-Code/src/assets/images/suite_penthouse_interior_1796160975140.jpg",
+      "bytes": 871366,
+      "sha256": "24f0089dbf3d109f510adb4c3ada03258dbb68c18f824e422ad8ba63d35f5014"
+    },
+    {
+      "path": "11-Source-Code/TERMS_OF_COMMERCIAL_USE.md",
+      "bytes": 3580,
+      "sha256": "ff9c14657ab6f51df52a5924edf69afebeee374f520231730004fbaecdbca4a4"
+    },
+    {
+      "path": "11-Source-Code/tests/firestore-rules-spec.test.ts",
+      "bytes": 5557,
+      "sha256": "e8c1376a140ae3b999fdcc4603a3b6774dffe86feaa2d853ea36a699c51f34d9"
+    },
+    {
+      "path": "11-Source-Code/tests/firestore.rules.test.ts",
+      "bytes": 6628,
+      "sha256": "9516e5419f459d1efa0c96a14f69b2bb82658211ac36817fe8e34bbfdbd814d2"
+    },
+    {
+      "path": "11-Source-Code/tests/hospitality-platform.test.ts",
+      "bytes": 9012,
+      "sha256": "ee971c00d3bf5cc6af39832dccca49ce146f9fa42327cf1349f8149c6b039f04"
+    },
+    {
+      "path": "11-Source-Code/tests/permissible-use.test.ts",
+      "bytes": 9236,
+      "sha256": "b9b15e03ce3572b202f59f3bfe8a30651e5a2beaf77190c83fcc2750a6f8b2a1"
+    },
+    {
+      "path": "11-Source-Code/tests/security-compliance.test.ts",
+      "bytes": 7567,
+      "sha256": "6013b34754ea01a8ef38dc21650bb7ea854762042021d166d55612315fdfbcbd"
+    },
+    {
+      "path": "11-Source-Code/TRADEMARK_NOTICE.md",
+      "bytes": 1978,
+      "sha256": "43cc7ba104bb7193aacbbab7b9f810505113690788111b49d208a15117884d83"
+    },
+    {
+      "path": "11-Source-Code/tsconfig.json",
+      "bytes": 682,
+      "sha256": "ac547e180ed7c255296600e3b1d3f9b94840a80db4222c55dfd8503e12969293"
+    },
+    {
+      "path": "11-Source-Code/vercel.json",
+      "bytes": 1140,
+      "sha256": "91dfdbf83ee6fffa1d1d0635bf4c53553606d7f98053e47665ef6cca718480d9"
+    },
+    {
+      "path": "11-Source-Code/widgets/admin/AdminConsoleWorkspace.tsx",
+      "bytes": 11874,
+      "sha256": "b17f81c73298e9ddb1a150a27b8469fbb355d2678c1f5ad2a69ccafe757825cb"
+    },
+    {
+      "path": "11-Source-Code/widgets/home/PublicHomeExperience.tsx",
+      "bytes": 27928,
+      "sha256": "219833b58cfb5b0a043ebb116f98c26abe378dd090747a661715faa3d7100df9"
+    },
+    {
+      "path": "11-Source-Code/widgets/shell/CommandPalette.tsx",
+      "bytes": 5189,
+      "sha256": "fda744bd77b6e7f07765205d5c22ed5b4b9dc8da08d3ea2765f538d46decad32"
+    },
+    {
+      "path": "11-Source-Code/widgets/shell/GlobalShell.tsx",
+      "bytes": 32687,
+      "sha256": "c7d3410b9a23e24f2f2c527bd44acd075347bb178df10f28efe158bcad94e6eb"
+    },
+    {
+      "path": "11-Source-Code/wrangler.toml",
+      "bytes": 156,
+      "sha256": "4e62b84d202cc58a1cc97d0f1aaf1507f610e86ecdef4fae8665c95d24d9ab06"
+    },
+    {
+      "path": "12-Deployment-Guide/DEPLOYMENT.md",
+      "bytes": 4648,
+      "sha256": "8dea784a04e21ac82925f692e1597f7db245420c7e57e42d7456d2b06eb98df7"
+    },
+    {
+      "path": "13-Transfer-Checklist/TRANSFER_AND_VALUATION.md",
+      "bytes": 13436,
+      "sha256": "db254ae09b8db0c0d0bd15446ff0e7f155cc1ae728dea57bc43e269b2e450863"
+    }
+  ]
+}

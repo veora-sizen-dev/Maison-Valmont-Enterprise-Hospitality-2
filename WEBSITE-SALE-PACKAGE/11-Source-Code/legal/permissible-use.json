@@ -1,0 +1,90 @@
+{
+  "templateNotice": "Template — requires scholarly and legal review.",
+  "schemaVersion": "1.0.0",
+  "policyId": "maison-valmont-permissible-use",
+  "version": "1.0.0",
+  "productId": "maison-valmont-hospitality-saas",
+  "productName": "Maison Valmont — Enterprise Hospitality Platform",
+  "owner": "[OWNER_LEGAL_NAME]",
+  "contactEmail": "[CONTACT_EMAIL]",
+  "jurisdiction": "[JURISDICTION]",
+  "scholarlyReference": "[SCHOLARLY_REFERENCE]",
+  "certificationClaimed": false,
+  "policyFile": "legal/PERMISSIBLE_USE_POLICY.md",
+  "changelogFile": "legal/PERMISSIBLE_USE_CHANGELOG.md",
+  "allowlistFile": "legal/permissible-use-allowlist.json",
+  "policySha256": "714dded34d608b311682eb43310bce27e24abfdc0191dbabaf4c23667fa0835f",
+  "purposeOnlyRestriction": true,
+  "personIdentityNeutral": true,
+  "flowDownRequired": true,
+  "auditVerificationRequiredOnRequest": true,
+  "remediesOnBreach": [
+    "immediate_suspension",
+    "revocation_without_refund",
+    "deployment_takedown"
+  ],
+  "permittedUses": [
+    {
+      "id": "halal_hospitality_dining",
+      "title": "Lawful & Halal-Compliant Dining and Catering",
+      "description": "Restaurant ordering, reservations, menu browsing, and catering operations consistent with Islamic dietary and commercial ethics."
+    },
+    {
+      "id": "ethical_lodging_concierge",
+      "title": "Lawful Lodging, Guest Services & Wellness",
+      "description": "Boutique hotel bookings, suite reservations, event halls, concierge assistance, and family-friendly hospitality services."
+    },
+    {
+      "id": "ethical_commerce_crm",
+      "title": "Transparent Non-Riba Billing & Privacy-Respecting CRM",
+      "description": "Straightforward commercial invoicing without interest-based lending, transparent promotions, and consent-respected guest portals."
+    }
+  ],
+  "prohibitedCategories": [
+    {
+      "id": "gambling_chance",
+      "title": "Gambling and Games of Chance",
+      "description": "Casinos, wagering, sportsbooks, lotteries, raffles requiring paid stakes for chance outcomes, or speculative betting platforms."
+    },
+    {
+      "id": "intoxicants_drugs",
+      "title": "Intoxicants and Illicit Drugs",
+      "description": "Sale, ordering, promotion, or distribution of alcoholic beverages, intoxicating liquors, recreational cannabis, narcotics, or illicit drugs."
+    },
+    {
+      "id": "pornographic_obscene",
+      "title": "Pornographic or Obscene Content",
+      "description": "Sexually explicit media, adult entertainment, escort or solicitation services, or obscene content."
+    },
+    {
+      "id": "riba_speculative",
+      "title": "Interest-Based (Riba) Lending and Speculative Schemes",
+      "description": "Usury, interest-bearing loans, interest-compounded late fees, Ponzi/pyramid structures, or excessive speculative uncertainty (gharar)."
+    },
+    {
+      "id": "fraud_scams",
+      "title": "Fraud, Deception, and Scams",
+      "description": "Phishing, counterfeit offerings, fabricated reviews, deceptive hidden charges, payment fraud, or misrepresentation of halal compliance."
+    },
+    {
+      "id": "hate_violence",
+      "title": "Incitement to Hatred or Violence",
+      "description": "Hate speech, violent extremism, terrorism promotion, targeted harassment, defamation, or incitement to harm."
+    },
+    {
+      "id": "privacy_rights_violation",
+      "title": "Violation of Privacy or Others' Rights",
+      "description": "Unauthorized surveillance, spyware, doxxing, harvesting or selling PII without consent, or copyright/trademark infringement."
+    },
+    {
+      "id": "prohibited_goods_trade",
+      "title": "Trade in Prohibited Goods or Services",
+      "description": "Deceptive sale of non-halal/pork-derived goods, weapons trafficking, stolen property, or illicit commerce."
+    }
+  ],
+  "runtimeGate": {
+    "enabledByDefault": false,
+    "envFlag": "REQUIRE_PERMISSIBLE_USE_ACCEPTANCE",
+    "module": "shared/lib/permissible-use.ts"
+  }
+}

@@ -1,0 +1,997 @@
+/*
+ * Copyright (c) [YEAR] [OWNER_LEGAL_NAME]. All rights reserved.
+ * Licensed under the Proprietary Commercial License (SEE LICENSE IN LICENSE).
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 1 / Global Safety Net: Default-deny everything not explicitly matched
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Phase 3: Global Hardened Primitives (Zero Personal Emails / Least-Privilege RBAC)
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function adminExists() {
+      return isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function adminDoc() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return adminExists() && (!('active' in adminDoc()) || adminDoc().active == true);
+    }
+
+    function adminRole() {
+      return adminDoc().role;
+    }
+
+    function isSuperAdmin() {
+      return isAdmin() && adminRole() in ['tenant_owner', 'super_admin'];
+    }
+
+    function isManagerOrAbove() {
+      return isAdmin() && adminRole() in ['branch_manager', 'hotel_manager', 'tenant_owner', 'super_admin'];
+    }
+
+    function hasKitchenRole() {
+      return isAdmin() && adminRole() in ['kitchen', 'branch_manager', 'tenant_owner', 'super_admin'];
+    }
+
+    function hasDiningServiceRole() {
+      return isAdmin() && adminRole() in ['waiter_host', 'kitchen', 'concierge', 'branch_manager', 'tenant_owner', 'super_admin'];
+    }
+
+    function hasHotelOpsRole() {
+      return isAdmin() && adminRole() in ['receptionist', 'housekeeping', 'hotel_manager', 'branch_manager', 'tenant_owner', 'super_admin'];
+    }
+
+    function hasConciergeRole() {
+      return isAdmin() && adminRole() in ['concierge', 'receptionist', 'hotel_manager', 'branch_manager', 'tenant_owner', 'super_admin'];
+    }
+
+    function hasFinanceRole() {
+      return isAdmin() && adminRole() in ['finance', 'hotel_manager', 'branch_manager', 'tenant_owner', 'super_admin'];
+    }
+
+    function hasMarketingRole() {
+      return isAdmin() && adminRole() in ['marketing', 'branch_manager', 'tenant_owner', 'super_admin'];
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 5 && val.size() <= 180 && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidCurrency(val) {
+      return val in ['USD', 'EUR', 'GBP', 'CHF', 'AED'];
+    }
+
+    function isValidBranchId(val) {
+      return isValidId(val) && val.size() <= 64;
+    }
+
+    // Health ping document used by startup testConnection()
+    match /test/connection {
+      allow get: if isSignedIn() || resource == null;
+      allow list, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Phase 4: Validation Blueprints (Anti-Update-Gap Helpers)
+    // -------------------------------------------------------------------------
+    function isValidBootstrapLock(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'initialized', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'initialized', 'createdAt']) &&
+        data.id == 'bootstrap' &&
+        isValidBranchId(data.tenantId) &&
+        data.initialized == true &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidWebhookEvent(data) {
+      return data.keys().hasAll(['id', 'provider', 'eventType', 'status', 'processedAt']) &&
+        data.keys().hasOnly(['id', 'provider', 'eventType', 'referenceId', 'status', 'processedAt']) &&
+        isValidId(data.id) &&
+        data.provider in ['stripe'] &&
+        isValidString(data.eventType, 1, 120) &&
+        (!('referenceId' in data) || isValidString(data.referenceId, 0, 128)) &&
+        data.status in ['processed', 'ignored'] &&
+        data.processedAt is timestamp;
+    }
+
+    function isValidMenuItem(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'branchId', 'name', 'description', 'category', 'mealPeriod', 'priceCents', 'currency', 'image', 'available']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'branchId', 'name', 'description', 'category', 'mealPeriod', 'priceCents', 'currency', 'image', 'gallery', 'dietaryTags', 'allergens', 'badges', 'spiceLevel', 'calories', 'proteinG', 'carbsG', 'fatG', 'ingredients', 'winePairing', 'variants', 'modifiers', 'available', 'isCombo', 'sortOrder', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidBranchId(data.tenantId) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.name, 1, 140) &&
+        isValidString(data.description, 1, 1000) &&
+        isValidString(data.category, 1, 64) &&
+        data.mealPeriod in ['breakfast', 'lunch', 'dinner', 'tasting', 'happy_hour', 'kids', 'beverages', 'wine', 'desserts'] &&
+        data.priceCents is int && data.priceCents >= 0 && data.priceCents <= 1000000 &&
+        isValidCurrency(data.currency) &&
+        isValidString(data.image, 1, 512) &&
+        data.available is bool &&
+        (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 10 && (data.gallery.size() == 0 || data.gallery[0] is string))) &&
+        (!('dietaryTags' in data) || (data.dietaryTags is list && data.dietaryTags.size() <= 10 && (data.dietaryTags.size() == 0 || data.dietaryTags[0] is string))) &&
+        (!('allergens' in data) || (data.allergens is list && data.allergens.size() <= 10 && (data.allergens.size() == 0 || data.allergens[0] is string))) &&
+        (!('badges' in data) || (data.badges is list && data.badges.size() <= 6 && (data.badges.size() == 0 || data.badges[0] is string))) &&
+        (!('ingredients' in data) || (data.ingredients is list && data.ingredients.size() <= 30 && (data.ingredients.size() == 0 || data.ingredients[0] is string))) &&
+        (!('variants' in data) || (data.variants is list && data.variants.size() <= 10)) &&
+        (!('modifiers' in data) || (data.modifiers is list && data.modifiers.size() <= 20)) &&
+        (!('winePairing' in data) || isValidString(data.winePairing, 0, 200)) &&
+        (!('spiceLevel' in data) || (data.spiceLevel is int && data.spiceLevel >= 0 && data.spiceLevel <= 3)) &&
+        (!('calories' in data) || (data.calories is int && data.calories >= 0)) &&
+        (!('sortOrder' in data) || data.sortOrder is int) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'tenantId', 'branchId', 'customerName', 'channel', 'status', 'items', 'subtotalCents', 'taxCents', 'totalCents', 'currency', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'tenantId', 'branchId', 'customerName', 'customerEmail', 'channel', 'status', 'deliveryZone', 'tableOrRoomNumber', 'scheduledFor', 'promoCode', 'items', 'subtotalCents', 'discountCents', 'taxCents', 'tipCents', 'totalCents', 'currency', 'paymentMethod', 'idempotencyKey', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidBranchId(data.tenantId) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.customerName, 1, 120) &&
+        (!('customerEmail' in data) || isValidEmail(data.customerEmail)) &&
+        data.channel in ['delivery', 'pickup', 'dine_in', 'room_service'] &&
+        data.status in ['received', 'preparing', 'ready', 'dispatched', 'completed', 'cancelled'] &&
+        (!('deliveryZone' in data) || isValidString(data.deliveryZone, 0, 80)) &&
+        (!('tableOrRoomNumber' in data) || isValidString(data.tableOrRoomNumber, 0, 40)) &&
+        (!('scheduledFor' in data) || isValidString(data.scheduledFor, 0, 64)) &&
+        (!('promoCode' in data) || isValidString(data.promoCode, 0, 40)) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 50 && data.items[0] is map &&
+        data.subtotalCents is int && data.subtotalCents >= 0 &&
+        (!('discountCents' in data) || (data.discountCents is int && data.discountCents >= 0)) &&
+        data.taxCents is int && data.taxCents >= 0 &&
+        (!('tipCents' in data) || (data.tipCents is int && data.tipCents >= 0)) &&
+        data.totalCents is int && data.totalCents >= 0 &&
+        isValidCurrency(data.currency) &&
+        (!('paymentMethod' in data) || isValidString(data.paymentMethod, 1, 32)) &&
+        (!('idempotencyKey' in data) || isValidString(data.idempotencyKey, 1, 128)) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidDiningTable(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'branchId', 'label', 'area', 'capacity', 'x', 'y', 'status']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'branchId', 'label', 'area', 'capacity', 'x', 'y', 'status', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidBranchId(data.tenantId) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.label, 1, 32) &&
+        data.area in ['Main Dining', 'Courtyard Terrace', 'Chef Counter', 'Private Salon'] &&
+        data.capacity is int && data.capacity >= 1 && data.capacity <= 30 &&
+        data.x is number && data.y is number &&
+        data.status in ['available', 'occupied', 'reserved', 'cleaning'] &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidTableReservation(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'tenantId', 'branchId', 'guestName', 'guestEmail', 'guestPhone', 'partySize', 'date', 'timeSlot', 'seatingArea', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'tenantId', 'branchId', 'guestName', 'guestEmail', 'guestPhone', 'partySize', 'date', 'timeSlot', 'seatingArea', 'tableId', 'occasion', 'reminderOptIn', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidBranchId(data.tenantId) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.guestName, 1, 120) &&
+        isValidEmail(data.guestEmail) &&
+        isValidString(data.guestPhone, 5, 32) &&
+        data.partySize is int && data.partySize >= 1 && data.partySize <= 20 &&
+        isValidString(data.date, 8, 20) && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        isValidString(data.timeSlot, 4, 10) &&
+        data.seatingArea in ['Main Dining', 'Courtyard Terrace', 'Chef Counter', 'Private Salon'] &&
+        (!('tableId' in data) || isValidString(data.tableId, 1, 64)) &&
+        (!('occasion' in data) || isValidString(data.occasion, 0, 160)) &&
+        (!('reminderOptIn' in data) || data.reminderOptIn is bool) &&
+        data.status in ['confirmed', 'seated', 'waitlist', 'completed', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidRoom(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'branchId', 'roomNumber', 'name', 'category', 'description', 'baseRateCents', 'maxGuests', 'sizeSqm', 'housekeepingStatus', 'ratePlans']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'branchId', 'roomNumber', 'name', 'category', 'description', 'baseRateCents', 'maxGuests', 'sizeSqm', 'bedType', 'viewType', 'image', 'gallery', 'amenities', 'housekeepingStatus', 'bestRateGuaranteed', 'ratePlans', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidBranchId(data.tenantId) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.roomNumber, 1, 16) &&
+        isValidString(data.name, 1, 140) &&
+        data.category in ['Classic', 'Deluxe', 'Junior Suite', 'Penthouse'] &&
+        isValidString(data.description, 1, 1200) &&
+        data.baseRateCents is int && data.baseRateCents > 0 &&
+        data.maxGuests is int && data.maxGuests >= 1 && data.maxGuests <= 12 &&
+        data.sizeSqm is int && data.sizeSqm > 0 &&
+        data.housekeepingStatus in ['inspected', 'clean', 'dirty', 'maintenance'] &&
+        data.ratePlans is list && data.ratePlans.size() >= 1 && data.ratePlans.size() <= 10 &&
+        (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 15 && (data.gallery.size() == 0 || data.gallery[0] is string))) &&
+        (!('amenities' in data) || (data.amenities is list && data.amenities.size() <= 30 && (data.amenities.size() == 0 || data.amenities[0] is string))) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidRoomBooking(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'tenantId', 'branchId', 'roomId', 'roomName', 'guestName', 'guestEmail', 'checkIn', 'checkOut', 'guestsCount', 'ratePlanId', 'subtotalCents', 'taxesCents', 'totalCents', 'status', 'confirmationCode', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'tenantId', 'branchId', 'roomId', 'roomName', 'guestName', 'guestEmail', 'checkIn', 'checkOut', 'guestsCount', 'ratePlanId', 'extras', 'specialRequests', 'earlyCheckIn', 'lateCheckOut', 'subtotalCents', 'taxesCents', 'totalCents', 'status', 'confirmationCode', 'folio', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidBranchId(data.tenantId) &&
+        isValidBranchId(data.branchId) &&
+        isValidId(data.roomId) &&
+        isValidString(data.roomName, 1, 140) &&
+        isValidString(data.guestName, 1, 120) &&
+        isValidEmail(data.guestEmail) &&
+        data.checkIn is string && data.checkIn.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.checkOut is string && data.checkOut.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.guestsCount is int && data.guestsCount >= 1 && data.guestsCount <= 12 &&
+        isValidString(data.ratePlanId, 1, 64) &&
+        (!('extras' in data) || (data.extras is list && data.extras.size() <= 20)) &&
+        (!('specialRequests' in data) || isValidString(data.specialRequests, 0, 600)) &&
+        (!('earlyCheckIn' in data) || data.earlyCheckIn is bool) &&
+        (!('lateCheckOut' in data) || data.lateCheckOut is bool) &&
+        data.subtotalCents is int && data.subtotalCents >= 0 &&
+        data.taxesCents is int && data.taxesCents >= 0 &&
+        data.totalCents is int && data.totalCents >= 0 &&
+        data.status in ['confirmed', 'checked_in', 'checked_out', 'cancelled'] &&
+        isValidString(data.confirmationCode, 3, 32) &&
+        (!('folio' in data) || (data.folio is list && data.folio.size() <= 100)) &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidAvailabilitySlot(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'tenantId', 'branchId', 'resourceType', 'resourceId', 'startDate', 'endDate', 'status']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'tenantId', 'branchId', 'resourceType', 'resourceId', 'startDate', 'endDate', 'status', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidBranchId(data.tenantId) &&
+        isValidBranchId(data.branchId) &&
+        data.resourceType in ['room', 'table'] &&
+        isValidId(data.resourceId) &&
+        isValidString(data.startDate, 8, 20) &&
+        isValidString(data.endDate, 8, 20) &&
+        data.status in ['held', 'cancelled'] &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidOffer(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'code', 'title', 'domain', 'discountType', 'discountValue', 'validUntil', 'active']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'code', 'title', 'subtitle', 'domain', 'discountType', 'discountValue', 'minSpendCents', 'validUntil', 'isFlashSale', 'active', 'image', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidBranchId(data.tenantId) &&
+        data.code is string && data.code.size() >= 2 && data.code.size() <= 40 && data.code.matches('^[A-Z0-9_\\-]+$') &&
+        isValidString(data.title, 1, 160) &&
+        (!('subtitle' in data) || isValidString(data.subtitle, 0, 400)) &&
+        data.domain in ['dining', 'hotel', 'bundle', 'spa'] &&
+        data.discountType in ['percent', 'fixed_cents'] &&
+        data.discountValue is int && data.discountValue > 0 &&
+        (!('minSpendCents' in data) || (data.minSpendCents is int && data.minSpendCents >= 0)) &&
+        isValidString(data.validUntil, 4, 40) &&
+        data.active is bool &&
+        (!('isFlashSale' in data) || data.isFlashSale is bool) &&
+        (!('image' in data) || isValidString(data.image, 0, 512)) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'tenantId', 'branchId', 'authorName', 'rating', 'domain', 'title', 'comment', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'tenantId', 'branchId', 'authorName', 'rating', 'domain', 'title', 'comment', 'reply', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidBranchId(data.tenantId) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.authorName, 1, 80) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        data.domain in ['dining', 'hotel', 'spa'] &&
+        isValidString(data.title, 1, 140) &&
+        isValidString(data.comment, 1, 1200) &&
+        (!('reply' in data) || isValidString(data.reply, 0, 800)) &&
+        data.status in ['published', 'pending', 'flagged'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidUserPublic(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'fullName', 'role', 'loyaltyTier', 'loyaltyPoints', 'preferredLocale']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'fullName', 'role', 'loyaltyTier', 'loyaltyPoints', 'dietaryPreferences', 'favoriteDishIds', 'preferredLocale', 'stayCount', 'lifetimeSpendCents', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidBranchId(data.tenantId) &&
+        isValidString(data.fullName, 1, 120) &&
+        data.role in ['guest', 'customer', 'loyalty_member', 'waiter_host', 'kitchen', 'receptionist', 'concierge', 'housekeeping', 'branch_manager', 'hotel_manager', 'marketing', 'finance', 'tenant_owner', 'super_admin'] &&
+        data.loyaltyTier in ['Explorer', 'Connoisseur', 'Ambassador'] &&
+        data.loyaltyPoints is int && data.loyaltyPoints >= 0 &&
+        data.preferredLocale in ['en', 'fr', 'ar'] &&
+        (!('dietaryPreferences' in data) || (data.dietaryPreferences is list && data.dietaryPreferences.size() <= 10)) &&
+        (!('favoriteDishIds' in data) || (data.favoriteDishIds is list && data.favoriteDishIds.size() <= 100)) &&
+        (!('stayCount' in data) || (data.stayCount is int && data.stayCount >= 0)) &&
+        (!('lifetimeSpendCents' in data) || (data.lifetimeSpendCents is int && data.lifetimeSpendCents >= 0)) &&
+        (!('createdAt' in data) || data.createdAt is timestamp) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['id', 'email']) &&
+        data.keys().hasOnly(['id', 'email', 'phone', 'savedAddresses', 'savedPaymentMethods', 'gdprConsent', 'mfaEnabled', 'passkeyEnrolled', 'devices', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidEmail(data.email) &&
+        (!('phone' in data) || isValidString(data.phone, 0, 32)) &&
+        (!('savedAddresses' in data) || (data.savedAddresses is list && data.savedAddresses.size() <= 20)) &&
+        (!('savedPaymentMethods' in data) || (data.savedPaymentMethods is list && data.savedPaymentMethods.size() <= 10)) &&
+        (!('gdprConsent' in data) || data.gdprConsent is map) &&
+        (!('mfaEnabled' in data) || data.mfaEnabled is bool) &&
+        (!('passkeyEnrolled' in data) || data.passkeyEnrolled is bool) &&
+        (!('devices' in data) || (data.devices is list && data.devices.size() <= 20)) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidAdminMarker(data) {
+      return data.keys().hasAll(['uid', 'email', 'role']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'tenantId', 'active', 'grantedAt']) &&
+        isValidId(data.uid) &&
+        isValidEmail(data.email) &&
+        data.role in ['tenant_owner', 'super_admin', 'branch_manager', 'hotel_manager', 'finance', 'marketing', 'receptionist', 'kitchen', 'waiter_host', 'concierge', 'housekeeping'] &&
+        (!('tenantId' in data) || isValidBranchId(data.tenantId)) &&
+        (!('active' in data) || data.active is bool) &&
+        (!('grantedAt' in data) || data.grantedAt is timestamp);
+    }
+
+    function isValidContentItem(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'type', 'title', 'slug', 'summary', 'body', 'category', 'date']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'type', 'title', 'slug', 'summary', 'body', 'category', 'date', 'image', 'metadata', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidBranchId(data.tenantId) &&
+        data.type in ['blog', 'event', 'faq', 'service', 'career', 'press'] &&
+        isValidString(data.title, 1, 200) &&
+        isValidString(data.slug, 1, 140) &&
+        isValidString(data.summary, 0, 600) &&
+        isValidString(data.body, 0, 8000) &&
+        isValidString(data.category, 1, 80) &&
+        isValidString(data.date, 4, 32) &&
+        (!('image' in data) || isValidString(data.image, 0, 512)) &&
+        (!('metadata' in data) || data.metadata is map) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidMediaAsset(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'title', 'url', 'mimeType', 'folder']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'title', 'url', 'mimeType', 'dimensions', 'folder', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidBranchId(data.tenantId) &&
+        isValidString(data.title, 1, 140) &&
+        isValidString(data.url, 1, 512) &&
+        isValidString(data.mimeType, 1, 64) &&
+        data.folder in ['rooms', 'dining', 'spa', 'editorial'] &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidTenantSettings(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'platformMode', 'defaultCurrency', 'taxRatePercent', 'serviceChargePercent']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'platformMode', 'defaultCurrency', 'taxRatePercent', 'serviceChargePercent', 'webhooks', 'pmsProvider', 'posProvider', 'channelManager', 'mapProvider', 'themeTokens', 'featureFlags', 'channelSync', 'updatedAt']) &&
+        isValidBranchId(data.id) &&
+        isValidBranchId(data.tenantId) &&
+        data.platformMode in ['combined', 'restaurant', 'hotel'] &&
+        isValidCurrency(data.defaultCurrency) &&
+        data.taxRatePercent is number && data.taxRatePercent >= 0 && data.taxRatePercent <= 30 &&
+        data.serviceChargePercent is number && data.serviceChargePercent >= 0 && data.serviceChargePercent <= 25 &&
+        (!('webhooks' in data) || (data.webhooks is list && data.webhooks.size() <= 50)) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidRbacPolicy(data) {
+      return data.keys().hasAll(['id', 'matrix', 'grants']) &&
+        data.keys().hasOnly(['id', 'matrix', 'grants', 'updatedAt']) &&
+        isValidBranchId(data.id) &&
+        data.matrix is map &&
+        data.grants is list && data.grants.size() <= 100 &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidStaffMember(data) {
+      return data.keys().hasAll(['id', 'branchId', 'fullName', 'email', 'role', 'department', 'shift', 'status']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'branchId', 'fullName', 'email', 'role', 'department', 'shift', 'status', 'updatedAt']) &&
+        isValidId(data.id) &&
+        (!('tenantId' in data) || isValidBranchId(data.tenantId)) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.fullName, 1, 120) &&
+        isValidEmail(data.email) &&
+        isValidString(data.role, 1, 48) &&
+        data.department in ['Kitchen', 'Service', 'Front Desk', 'Housekeeping', 'Management'] &&
+        isValidString(data.shift, 1, 40) &&
+        data.status in ['on_duty', 'off_duty', 'break'] &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidInventoryItem(data) {
+      return data.keys().hasAll(['id', 'branchId', 'sku', 'name', 'category', 'quantity', 'unit', 'reorderPoint', 'unitCostCents']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'branchId', 'sku', 'name', 'category', 'quantity', 'unit', 'reorderPoint', 'supplierName', 'unitCostCents', 'updatedAt']) &&
+        isValidId(data.id) &&
+        (!('tenantId' in data) || isValidBranchId(data.tenantId)) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.sku, 1, 40) &&
+        isValidString(data.name, 1, 140) &&
+        data.category in ['Culinary', 'Cellar', 'Housekeeping', 'Spa'] &&
+        data.quantity is number && data.quantity >= 0 &&
+        isValidString(data.unit, 1, 32) &&
+        data.reorderPoint is number && data.reorderPoint >= 0 &&
+        data.unitCostCents is int && data.unitCostCents >= 0 &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidPaymentTransaction(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'referenceId', 'provider', 'type', 'amountCents', 'currency', 'status', 'vatCents', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'referenceId', 'provider', 'type', 'amountCents', 'currency', 'status', 'threeDsVerified', 'vatCents', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidString(data.referenceId, 1, 128) &&
+        data.provider in ['stripe', 'paypal', 'apple_pay', 'google_pay', 'adyen_regional'] &&
+        data.type in ['charge', 'pre_auth', 'refund', 'split_bill'] &&
+        data.amountCents is int && data.amountCents >= 0 &&
+        isValidCurrency(data.currency) &&
+        data.status in ['succeeded', 'requires_3ds', 'pre_authorized', 'refunded', 'failed'] &&
+        data.vatCents is int && data.vatCents >= 0 &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidAuditLogEntry(data) {
+      return data.keys().hasAll(['id', 'actorUid', 'actorEmail', 'actorRole', 'action', 'resource', 'branchId', 'timestamp']) &&
+        data.keys().hasOnly(['id', 'actorUid', 'actorEmail', 'actorRole', 'action', 'resource', 'branchId', 'timestamp']) &&
+        isValidId(data.id) &&
+        isValidId(data.actorUid) &&
+        isValidString(data.actorEmail, 3, 180) &&
+        isValidString(data.actorRole, 1, 48) &&
+        isValidString(data.action, 1, 80) &&
+        isValidString(data.resource, 1, 160) &&
+        isValidBranchId(data.branchId) &&
+        data.timestamp is timestamp;
+    }
+
+    function isValidConciergeRequest(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'branchId', 'serviceType', 'guestName', 'guestEmail', 'preferredDate', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'branchId', 'serviceType', 'guestName', 'guestEmail', 'preferredDate', 'details', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.serviceType, 1, 120) &&
+        isValidString(data.guestName, 1, 120) &&
+        isValidEmail(data.guestEmail) &&
+        isValidString(data.preferredDate, 4, 20) &&
+        (!('details' in data) || isValidString(data.details, 0, 1500)) &&
+        data.status in ['pending', 'confirmed', 'completed'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidConciergeMessage(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'branchId', 'sender', 'text', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'branchId', 'sender', 'text', 'createdAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidBranchId(data.branchId) &&
+        data.sender in ['guest', 'concierge'] &&
+        isValidString(data.text, 1, 1500) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidGiftVoucher(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'code', 'amountCents', 'currency', 'recipientName', 'style', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'code', 'amountCents', 'currency', 'recipientName', 'message', 'style', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidString(data.code, 4, 40) &&
+        data.amountCents is int && data.amountCents > 0 && data.amountCents <= 1000000 &&
+        isValidCurrency(data.currency) &&
+        isValidString(data.recipientName, 1, 120) &&
+        (!('message' in data) || isValidString(data.message, 0, 400)) &&
+        data.style in ['emerald', 'obsidian', 'travertine'] &&
+        data.status in ['issued', 'redeemed'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidBundleQuote(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'items', 'discountPercent', 'totalCents', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'items', 'discountPercent', 'totalCents', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 10 && data.items[0] is string &&
+        data.discountPercent is int && data.discountPercent >= 0 && data.discountPercent <= 50 &&
+        data.totalCents is int && data.totalCents >= 0 &&
+        data.status in ['saved', 'booked'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidEventRsvp(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'eventId', 'eventTitle', 'branchId', 'seats', 'guestEmail', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'eventId', 'eventTitle', 'branchId', 'seats', 'guestEmail', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidId(data.eventId) &&
+        isValidString(data.eventTitle, 1, 200) &&
+        isValidBranchId(data.branchId) &&
+        data.seats is int && data.seats >= 1 && data.seats <= 20 &&
+        isValidEmail(data.guestEmail) &&
+        data.status in ['confirmed', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidNewsletterSubscriber(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'email', 'branchId', 'createdAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidEmail(data.email) &&
+        (!('branchId' in data) || isValidBranchId(data.branchId)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidContactInquiry(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'branchId', 'subject', 'name', 'email', 'message', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'branchId', 'subject', 'name', 'email', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidBranchId(data.branchId) &&
+        isValidString(data.subject, 1, 140) &&
+        isValidString(data.name, 1, 120) &&
+        isValidEmail(data.email) &&
+        isValidString(data.message, 1, 2000) &&
+        data.status in ['new', 'responded'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidJobApplication(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'roleTitle', 'applicantName', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'roleTitle', 'applicantName', 'applicantEmail', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidString(data.roleTitle, 1, 160) &&
+        isValidString(data.applicantName, 1, 120) &&
+        (!('applicantEmail' in data) || isValidEmail(data.applicantEmail)) &&
+        data.status in ['submitted', 'reviewed'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidErasureRequest(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'email', 'status', 'requestedAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'email', 'status', 'requestedAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidEmail(data.email) &&
+        data.status in ['pending', 'completed'] &&
+        data.requestedAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // -------------------------------------------------------------------------
+    // System Bootstrap & Webhook Idempotency Locks
+    // -------------------------------------------------------------------------
+    match /system/bootstrap {
+      allow get: if isValidBranchId('bootstrap') && (resource == null || resource.data.initialized is bool);
+      allow list, update, delete: if false;
+      allow create: if isSignedIn() &&
+        !exists(/databases/$(database)/documents/system/bootstrap) &&
+        isValidBootstrapLock(incoming()) &&
+        incoming().createdAt == request.time &&
+        existsAfter(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /webhook_events/{eventId} {
+      allow get, list: if hasFinanceRole();
+      allow create, update: if hasFinanceRole() && isValidId(eventId) && isValidWebhookEvent(incoming()) && incoming().id == eventId;
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Public Storefront Catalog Collections (Zero PII, Multi-Tenant Scoped)
+    // -------------------------------------------------------------------------
+    match /menu_items/{itemId} {
+      allow get: if isValidId(itemId) && (resource == null || isValidBranchId(existing().tenantId));
+      allow list: if isValidBranchId(existing().tenantId);
+      allow create: if hasKitchenRole() && isValidId(itemId) && isValidMenuItem(incoming()) && incoming().id == itemId;
+      allow update: if hasKitchenRole() && isValidId(itemId) && isValidMenuItem(incoming()) && incoming().id == existing().id;
+      allow delete: if isManagerOrAbove() && isValidId(itemId);
+    }
+
+    match /dining_tables/{tableId} {
+      allow get: if isValidId(tableId) && (resource == null || isValidBranchId(existing().tenantId));
+      allow list: if isValidBranchId(existing().tenantId);
+      allow create: if hasDiningServiceRole() && isValidId(tableId) && isValidDiningTable(incoming()) && incoming().id == tableId;
+      allow update: if hasDiningServiceRole() && isValidId(tableId) && isValidDiningTable(incoming()) && incoming().id == existing().id;
+      allow delete: if isManagerOrAbove() && isValidId(tableId);
+    }
+
+    match /rooms/{roomId} {
+      allow get: if isValidId(roomId) && (resource == null || isValidBranchId(existing().tenantId));
+      allow list: if isValidBranchId(existing().tenantId);
+      allow create: if hasHotelOpsRole() && isValidId(roomId) && isValidRoom(incoming()) && incoming().id == roomId;
+      allow update: if hasHotelOpsRole() && isValidId(roomId) && isValidRoom(incoming()) && incoming().id == existing().id;
+      allow delete: if isManagerOrAbove() && isValidId(roomId);
+    }
+
+    match /availability_slots/{slotId} {
+      allow get: if isValidId(slotId) && (resource == null || isValidBranchId(existing().tenantId));
+      allow list: if isValidBranchId(existing().tenantId);
+      allow create: if isSignedIn() && isValidId(slotId) && isValidAvailabilitySlot(incoming()) &&
+        incoming().id == slotId &&
+        incoming().ownerUid == request.auth.uid;
+      allow update: if isSignedIn() && isValidId(slotId) && isValidAvailabilitySlot(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        (hasHotelOpsRole() || (isOwner(existing().ownerUid) && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])));
+      allow delete: if isManagerOrAbove() && isValidId(slotId);
+    }
+
+    match /offers/{offerId} {
+      allow get: if isValidId(offerId) && (resource == null || isValidBranchId(existing().tenantId));
+      allow list: if isValidBranchId(existing().tenantId);
+      allow create: if hasMarketingRole() && isValidId(offerId) && isValidOffer(incoming()) && incoming().id == offerId;
+      allow update: if hasMarketingRole() && isValidId(offerId) && isValidOffer(incoming()) && incoming().id == existing().id;
+      allow delete: if isManagerOrAbove() && isValidId(offerId);
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (resource == null || existing().status == 'published' || isOwner(existing().ownerUid) || hasMarketingRole() || isManagerOrAbove());
+      allow list: if existing().status == 'published' || (isSignedIn() && existing().ownerUid == request.auth.uid) || hasMarketingRole() || isManagerOrAbove();
+      allow create: if isSignedIn() && isValidId(reviewId) && isValidReview(incoming()) &&
+        incoming().id == reviewId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'published' &&
+        incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isValidId(reviewId) && isValidReview(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt && (
+          ((hasMarketingRole() || isManagerOrAbove()) && incoming().updatedAt == request.time) ||
+          (isOwner(existing().ownerUid) && incoming().updatedAt == request.time && incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'title', 'comment', 'updatedAt']))
+        );
+      allow delete: if isManagerOrAbove() && isValidId(reviewId);
+    }
+
+    match /content/{contentId} {
+      allow get: if isValidId(contentId) && (resource == null || isValidBranchId(existing().tenantId));
+      allow list: if isValidBranchId(existing().tenantId);
+      allow create: if hasMarketingRole() && isValidId(contentId) && isValidContentItem(incoming()) && incoming().id == contentId;
+      allow update: if hasMarketingRole() && isValidId(contentId) && isValidContentItem(incoming()) && incoming().id == existing().id;
+      allow delete: if isManagerOrAbove() && isValidId(contentId);
+    }
+
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId) && (resource == null || isValidBranchId(existing().tenantId));
+      allow list: if isValidBranchId(existing().tenantId);
+      allow create: if hasMarketingRole() && isValidId(mediaId) && isValidMediaAsset(incoming()) && incoming().id == mediaId;
+      allow update: if hasMarketingRole() && isValidId(mediaId) && isValidMediaAsset(incoming()) && incoming().id == existing().id;
+      allow delete: if isManagerOrAbove() && isValidId(mediaId);
+    }
+
+    match /settings/{tenantId} {
+      allow get: if isValidBranchId(tenantId) && (resource == null || isValidBranchId(existing().tenantId));
+      allow list: if isValidBranchId(existing().tenantId);
+      allow create: if isSuperAdmin() && isValidBranchId(tenantId) && isValidTenantSettings(incoming()) && incoming().id == tenantId;
+      allow update: if isSuperAdmin() && isValidBranchId(tenantId) && isValidTenantSettings(incoming()) && incoming().tenantId == existing().tenantId;
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Authenticated User-Owned & Operational PII Collections (Strict Isolation)
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isManagerOrAbove() || hasConciergeRole());
+      allow list: if isManagerOrAbove() || hasConciergeRole();
+      allow create: if isSignedIn() && isValidId(userId) && isValidUserPublic(incoming()) &&
+        incoming().id == userId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isSuperAdmin() || (isOwner(userId) && incoming().role in ['customer', 'loyalty_member'] && incoming().loyaltyPoints == 0)
+        );
+      allow update: if isSignedIn() && isValidId(userId) && isValidUserPublic(incoming()) &&
+        incoming().id == existing().id &&
+        (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt) &&
+        incoming().updatedAt == request.time && (
+          isSuperAdmin() || (
+            isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().loyaltyPoints == existing().loyaltyPoints &&
+            incoming().loyaltyTier == existing().loyaltyTier &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'dietaryPreferences', 'favoriteDishIds', 'preferredLocale', 'updatedAt'])
+          )
+        );
+      allow delete: if isOwner(userId) || isSuperAdmin();
+    }
+
+    match /users_private/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isManagerOrAbove());
+      allow list: if isManagerOrAbove();
+      allow create: if isSignedIn() && isValidId(userId) && isValidUserPrivate(incoming()) &&
+        incoming().id == userId &&
+        incoming().updatedAt == request.time &&
+        (isOwner(userId) || isSuperAdmin());
+      allow update: if isSignedIn() && isValidId(userId) && isValidUserPrivate(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().updatedAt == request.time && (
+          isSuperAdmin() || (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'savedAddresses', 'savedPaymentMethods', 'gdprConsent', 'mfaEnabled', 'passkeyEnrolled', 'devices', 'updatedAt'])
+          )
+        );
+      allow delete: if isOwner(userId) || isSuperAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isManagerOrAbove());
+      allow list: if isManagerOrAbove();
+      allow create: if isSignedIn() && isValidId(adminId) && isValidAdminMarker(incoming()) &&
+        incoming().uid == adminId && (
+          isSuperAdmin() || (
+            isOwner(adminId) &&
+            !exists(/databases/$(database)/documents/system/bootstrap) &&
+            incoming().role == 'tenant_owner' &&
+            existsAfter(/databases/$(database)/documents/system/bootstrap)
+          )
+        );
+      allow update: if isSuperAdmin() && isValidId(adminId) && isValidAdminMarker(incoming()) && incoming().uid == existing().uid;
+      allow delete: if isSuperAdmin() && isValidId(adminId) && adminId != request.auth.uid;
+    }
+
+    match /rbac_policies/{tenantId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isSuperAdmin() && isValidBranchId(tenantId) && isValidRbacPolicy(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (hasDiningServiceRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasDiningServiceRole());
+      allow create: if isSignedIn() && isValidId(orderId) && isValidOrder(incoming()) &&
+        incoming().id == orderId &&
+        incoming().ownerUid == request.auth.uid &&
+        (hasDiningServiceRole() || incoming().status == 'received') &&
+        incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isValidId(orderId) && isValidOrder(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          hasDiningServiceRole() || (
+            isOwner(existing().ownerUid) &&
+            !(existing().status in ['completed', 'cancelled']) &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isSuperAdmin() && isValidId(orderId);
+    }
+
+    match /table_reservations/{reservationId} {
+      allow get: if isValidId(reservationId) && (hasDiningServiceRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasDiningServiceRole());
+      allow create: if isSignedIn() && isValidId(reservationId) && isValidTableReservation(incoming()) &&
+        incoming().id == reservationId &&
+        incoming().ownerUid == request.auth.uid &&
+        (hasDiningServiceRole() || incoming().status in ['confirmed', 'waitlist']) &&
+        incoming().createdAt == request.time;
+      allow update: if isSignedIn() && isValidId(reservationId) && isValidTableReservation(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          hasDiningServiceRole() || (
+            isOwner(existing().ownerUid) &&
+            !(existing().status in ['completed', 'cancelled']) &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isSuperAdmin() && isValidId(reservationId);
+    }
+
+    match /room_bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && (hasHotelOpsRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasHotelOpsRole());
+      allow create: if isSignedIn() && isValidId(bookingId) && isValidRoomBooking(incoming()) &&
+        incoming().id == bookingId &&
+        incoming().ownerUid == request.auth.uid &&
+        (hasHotelOpsRole() || incoming().status == 'confirmed') &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/rooms/$(incoming().roomId));
+      allow update: if isSignedIn() && isValidId(bookingId) && isValidRoomBooking(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().roomId == existing().roomId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          hasHotelOpsRole() || (
+            isOwner(existing().ownerUid) &&
+            !(existing().status in ['checked_out', 'cancelled']) && (
+              (incoming().diff(existing()).affectedKeys().hasOnly(['earlyCheckIn', 'lateCheckOut', 'specialRequests', 'updatedAt'])) ||
+              (incoming().status == 'cancelled' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+            )
+          )
+        );
+      allow delete: if isSuperAdmin() && isValidId(bookingId);
+    }
+
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && (hasFinanceRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasFinanceRole());
+      allow create: if isSignedIn() && isValidId(paymentId) && isValidPaymentTransaction(incoming()) &&
+        incoming().id == paymentId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        (hasFinanceRole() || incoming().type != 'refund');
+      allow update: if hasFinanceRole() && isValidId(paymentId) && isValidPaymentTransaction(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if false;
+    }
+
+    match /staff/{staffId} {
+      allow get, list: if isManagerOrAbove();
+      allow create, update: if isManagerOrAbove() && isValidId(staffId) && isValidStaffMember(incoming()) && incoming().id == staffId;
+      allow delete: if isSuperAdmin() && isValidId(staffId);
+    }
+
+    match /inventory/{inventoryId} {
+      allow get, list: if hasKitchenRole() || hasHotelOpsRole();
+      allow create, update: if (hasKitchenRole() || hasHotelOpsRole()) && isValidId(inventoryId) && isValidInventoryItem(incoming()) && incoming().id == inventoryId;
+      allow delete: if isManagerOrAbove() && isValidId(inventoryId);
+    }
+
+    match /audit_logs/{logId} {
+      allow get, list: if isManagerOrAbove() || hasFinanceRole();
+      allow create: if isSignedIn() && isValidId(logId) && isValidAuditLogEntry(incoming()) &&
+        incoming().id == logId &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().timestamp == request.time;
+      allow update, delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Hospitality Concierge, Loyalty & Inquiry Collections
+    // -------------------------------------------------------------------------
+    match /concierge_requests/{requestId} {
+      allow get: if isValidId(requestId) && (hasConciergeRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasConciergeRole());
+      allow create: if isSignedIn() && isValidId(requestId) && isValidConciergeRequest(incoming()) &&
+        incoming().id == requestId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time;
+      allow update: if hasConciergeRole() && isValidId(requestId) && isValidConciergeRequest(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isManagerOrAbove() && isValidId(requestId);
+    }
+
+    match /concierge_threads/{messageId} {
+      allow get: if isValidId(messageId) && (hasConciergeRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasConciergeRole());
+      allow create: if isSignedIn() && isValidId(messageId) && isValidConciergeMessage(incoming()) &&
+        incoming().id == messageId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /gift_vouchers/{voucherId} {
+      allow get: if isValidId(voucherId) && (hasFinanceRole() || hasMarketingRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasFinanceRole() || hasMarketingRole());
+      allow create: if isSignedIn() && isValidId(voucherId) && isValidGiftVoucher(incoming()) &&
+        incoming().id == voucherId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'issued' &&
+        incoming().createdAt == request.time;
+      allow update: if (hasFinanceRole() || hasMarketingRole()) && isValidId(voucherId) && isValidGiftVoucher(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isSuperAdmin() && isValidId(voucherId);
+    }
+
+    match /bundle_quotes/{quoteId} {
+      allow get: if isValidId(quoteId) && (hasConciergeRole() || hasMarketingRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasConciergeRole() || hasMarketingRole());
+      allow create: if isSignedIn() && isValidId(quoteId) && isValidBundleQuote(incoming()) &&
+        incoming().id == quoteId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if (hasConciergeRole() || hasMarketingRole()) && isValidId(quoteId) && isValidBundleQuote(incoming());
+      allow delete: if isOwner(existing().ownerUid) || isManagerOrAbove();
+    }
+
+    match /event_rsvps/{rsvpId} {
+      allow get: if isValidId(rsvpId) && (hasMarketingRole() || hasConciergeRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasMarketingRole() || hasConciergeRole());
+      allow create: if isSignedIn() && isValidId(rsvpId) && isValidEventRsvp(incoming()) &&
+        incoming().id == rsvpId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'confirmed' &&
+        incoming().createdAt == request.time &&
+        exists(/databases/$(database)/documents/content/$(incoming().eventId));
+      allow update: if isSignedIn() && isValidId(rsvpId) && isValidEventRsvp(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt && (
+          hasMarketingRole() || isManagerOrAbove() || (isOwner(existing().ownerUid) && incoming().status == 'cancelled')
+        );
+      allow delete: if isManagerOrAbove() && isValidId(rsvpId);
+    }
+
+    match /newsletter_subscribers/{subscriberId} {
+      allow get: if isValidId(subscriberId) && (hasMarketingRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if hasMarketingRole() || isManagerOrAbove();
+      allow create: if isSignedIn() && isValidId(subscriberId) && isValidNewsletterSubscriber(incoming()) &&
+        incoming().id == subscriberId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isOwner(existing().ownerUid) || hasMarketingRole() || isSuperAdmin();
+    }
+
+    match /contact_inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && (hasConciergeRole() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || hasConciergeRole());
+      allow create: if isSignedIn() && isValidId(inquiryId) && isValidContactInquiry(incoming()) &&
+        incoming().id == inquiryId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+      allow update: if hasConciergeRole() && isValidId(inquiryId) && isValidContactInquiry(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isManagerOrAbove() && isValidId(inquiryId);
+    }
+
+    match /job_applications/{applicationId} {
+      allow get: if isValidId(applicationId) && (isManagerOrAbove() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isManagerOrAbove());
+      allow create: if isSignedIn() && isValidId(applicationId) && isValidJobApplication(incoming()) &&
+        incoming().id == applicationId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'submitted' &&
+        incoming().createdAt == request.time;
+      allow update: if isManagerOrAbove() && isValidId(applicationId) && isValidJobApplication(incoming());
+      allow delete: if isManagerOrAbove() && isValidId(applicationId);
+    }
+
+    match /erasure_requests/{requestId} {
+      allow get: if isValidId(requestId) && (isSuperAdmin() || (isSignedIn() && (resource == null || existing().ownerUid == request.auth.uid)));
+      allow list: if isSignedIn() && (existing().ownerUid == request.auth.uid || isSuperAdmin());
+      allow create: if isSignedIn() && isValidId(requestId) && isValidErasureRequest(incoming()) &&
+        incoming().id == requestId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().requestedAt == request.time;
+      allow update: if isSuperAdmin() && isValidId(requestId) && isValidErasureRequest(incoming());
+      allow delete: if isSuperAdmin() && isValidId(requestId);
+    }
+  }
+}
